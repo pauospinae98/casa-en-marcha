@@ -12,6 +12,8 @@ const firebaseConfig = {
 };
 const storageFields = {
   'casa-marcha-habits-v1': 'habits',
+  'casa-marcha-household-members-v1': 'householdMembers',
+  'casa-marcha-habit-definitions-v1': 'habitDefinitions',
   'casa-marcha-projects-v1': 'projects',
   'casa-marcha-project-details-v1': 'projectDetails',
   'casa-marcha-notes-v1': 'notes',
