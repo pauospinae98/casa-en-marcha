@@ -1,4 +1,4 @@
-# Casa en marcha
+# Hogar Mora Ospina
 
 Espacio familiar para organizar hábitos, planes diarios, proyectos y notas.
 

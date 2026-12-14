@@ -66,7 +66,7 @@ async function connectUser(user) {
     console.error('Firebase sync error', error);
     if (error.code === 'permission-denied') {
       setStatus('Cuenta sin acceso', 'error');
-      window.showToast?.('Esta cuenta Google no tiene acceso a Casa en marcha.');
+      window.showToast?.('Esta cuenta Google no tiene acceso a Hogar Mora Ospina.');
       signOut(auth);
       return;
     }
