@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Casa en marcha</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#inicio" aria-label="Casa en marcha, inicio">
+          <span class="brand-mark">⌂</span>
+          <span><strong>Casa en marcha</strong><small>Visión compartida</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-link active" data-view="inicio"><span>⌂</span> Inicio</button>
+          <button class="nav-link" data-view="proyectos"><span>◈</span> Proyectos <b id="project-count">4</b></button>
+          <button class="nav-link" data-view="mi-dia"><span>☼</span> Mi día</button>
+          <button class="nav-link" data-view="bitacora"><span>✎</span> Bitácora</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="home-note"><span>♡</span><p>Avanzar con intención,<br />vivir con presencia.</p></div>
+          <span class="version-label">PRIMERA VERSIÓN</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">⌂</span><strong>Casa en marcha</strong></div>
+          <div class="topbar-spacer"></div>
+          <div class="date-chip"><span class="live-dot"></span><span id="today-label"></span></div>
+          <button class="sync-button" id="sync-button"><span class="sync-dot"></span><span id="sync-button-label">Preparando espacio compartido</span></button>
+          <button class="avatar" aria-label="Espacio familiar">F</button>
+        </header>
+
+        <section class="view active" id="view-inicio">
+          <div class="welcome-row">
+            <div><p class="eyebrow">UN PASO A LA VEZ</p><h1>Hola, familia <span>♡</span></h1><p class="subheading">Una casa, una visión y espacio para lo que importa.</p></div>
+            <button class="button button-light" data-go="mi-dia">Ver mi día <span>→</span></button>
+          </div>
+          <div class="quote-card"><div class="quote-icon">✦</div><div><p>Hoy no tenemos que resolverlo todo.</p><span>Elijamos el siguiente paso que sí podemos dar.</span></div><span class="quote-sparkle">✧</span></div>
+
+          <div class="section-heading"><div><p class="eyebrow">HOY EN CASA</p><h2>Hábitos que te sostienen</h2></div><button class="text-button" data-go="mi-dia">Ver lista completa <span>→</span></button></div>
+          <div class="habit-summary" id="habit-summary"></div>
+
+          <div class="section-heading project-heading"><div><p class="eyebrow">EN MOVIMIENTO</p><h2>Proyectos de la familia</h2></div><button class="text-button" data-go="proyectos">Ver proyectos <span>→</span></button></div>
+          <div class="project-grid" id="home-projects"></div>
+          <div class="bottom-row">
+            <article class="panel next-step-panel"><div class="panel-icon warm">↗</div><div><p class="eyebrow">UN BUEN SIGUIENTE PASO</p><h3>Conversar y repartir la cancha</h3><p>Acordar qué resultado lideras, qué accesos necesitas y qué decisiones puedes tomar.</p></div><button class="round-arrow" data-go="proyectos" aria-label="Ir a proyectos">→</button></article>
+            <article class="panel journal-prompt"><div><p class="eyebrow">IDEAS Y ACUERDOS</p><h3>¿Qué tienes en la cabeza?</h3><p>Guarda una idea, una decisión o algo que quieras conversar.</p></div><button class="button button-dark" data-go="bitacora">Escribir una nota <span>＋</span></button></article>
+          </div>
+          <footer class="page-footer">Hecho para avanzar en equipo, con amor y con calma.</footer>
+        </section>
+
+        <section class="view" id="view-proyectos">
+          <div class="page-intro"><p class="eyebrow">VISIÓN → ACCIÓN</p><h1>Nuestros proyectos</h1><p class="subheading">Un responsable y un próximo paso claro para cada iniciativa.</p></div>
+          <div class="project-toolbar"><div class="filter-pills"><button class="filter-pill active" data-filter="todos">Todos</button><button class="filter-pill" data-filter="En marcha">En marcha</button><button class="filter-pill" data-filter="Preparación">Preparación</button><button class="filter-pill" data-filter="En espera">En espera</button></div><span class="small-muted">Puedes editar los próximos pasos aquí</span></div>
+          <div class="projects-list" id="projects-list"></div>
+          <div class="note-card"><span>✦</span><p><strong>Una idea para la reunión:</strong> cada frente necesita una persona que lo lidere, un resultado acordado y los recursos para avanzar.</p></div>
+        </section>
+
+        <section class="view" id="view-mi-dia">
+          <div class="page-intro day-intro"><div><p class="eyebrow">RITMO FLEXIBLE</p><h1>Mi día</h1><p class="subheading">Tus no negociables, distribuidos alrededor de la vida real.</p></div><div class="day-progress"><strong id="progress-number">0/7</strong><span>hábitos de hoy</span></div></div>
+          <div class="planner-card">
+            <div class="planner-header"><div><p class="eyebrow">PLAN CON INTENCIÓN</p><h2>Planeemos este día</h2><p>Elige lo importante y deja espacio para lo inesperado.</p><span class="local-save-label">Guardado en este navegador por ahora</span></div><div class="planner-date-controls"><button class="date-step" id="previous-day" aria-label="Día anterior">←</button><input id="planner-date" type="date" aria-label="Fecha del plan"><button class="date-step" id="next-day" aria-label="Día siguiente">→</button></div></div>
+            <div class="priorities-block"><div class="planner-section-title"><span class="planner-icon priority-icon">✦</span><div><h3>Mis tres prioridades</h3><p>Si solo avanzo estas, el día ya tuvo intención.</p></div></div><div class="priority-inputs" id="priority-inputs"></div></div>
+            <div class="planner-columns">
+              <div class="planner-section"><div class="planner-section-title"><span class="planner-icon time-icon">◷</span><div><h3>Bloques del día</h3><p>Planea con flexibilidad, no al minuto.</p></div></div><form class="planner-add-row" id="block-form"><input id="block-time" type="time" aria-label="Hora del bloque"><input id="block-title" type="text" placeholder="Ej. revisar operación con el equipo" maxlength="100" aria-label="Actividad del bloque"><button type="submit" aria-label="Agregar bloque">＋</button></form><div class="planner-items" id="block-list"></div></div>
+              <div class="planner-section"><div class="planner-section-title"><span class="planner-icon task-icon">✓</span><div><h3>Pendientes</h3><p>Una acción concreta a la vez.</p></div></div><form class="planner-add-row" id="task-form"><input id="task-title" type="text" placeholder="¿Qué sigue?" maxlength="100" aria-label="Nuevo pendiente"><button type="submit" aria-label="Agregar pendiente">＋</button></form><div class="planner-items" id="task-list"></div></div>
+            </div>
+            <div class="plan-note-row"><label for="plan-note">Nota o intención del día <span>opcional</span></label><textarea id="plan-note" rows="2" placeholder="¿Qué quiero recordar o cuidar hoy?"></textarea></div>
+          </div>
+          <div class="day-layout"><div class="day-main"><div class="day-card"><div class="day-card-header"><div><p class="eyebrow">CUIDARME Y CONECTAR</p><h2>Mis hábitos de hoy</h2></div><span class="heart-mark">♡</span></div><div class="habit-list" id="habit-list"></div><div class="gentle-reminder"><span>☼</span><p>Si el día cambia de planes, puedes retomarlo en otro momento. Un día movido no borra tu avance.</p></div></div></div>
+            <aside class="day-aside"><div class="aside-card morning"><div class="aside-icon">☀</div><p class="eyebrow">AL EMPEZAR</p><h3>Conectar</h3><p>Soltar o hacer el ejercicio de vacío, orar y agradecer.</p></div><div class="aside-card learning"><div class="aside-icon">✧</div><p class="eyebrow">EN ALGÚN ESPACIO</p><h3>Nutrir la mente</h3><p>Leer, ver el Consejo Millonario y avanzar 20 minutos en tu ruta.</p></div><div class="aside-card night"><div class="aside-icon">☾</div><p class="eyebrow">AL CERRAR EL DÍA</p><h3>Volver a agradecer</h3><p>Un momento de oración y gratitud, como te sea posible.</p></div></aside></div>
+          <div class="movement-note"><span>♡</span><p><strong>Movimiento:</strong> elige actividad física de acuerdo con tu recuperación y la orientación de tu profesional de salud.</p></div>
+        </section>
+
+        <section class="view" id="view-bitacora">
+          <div class="page-intro"><p class="eyebrow">IDEAS, REUNIONES Y MOMENTOS</p><h1>Bitácora familiar</h1><p class="subheading">Un lugar sencillo para descargar la mente y guardar acuerdos.</p></div>
+          <div class="journal-layout"><form id="journal-form" class="journal-editor"><label for="journal-title">Título <span>opcional</span></label><input id="journal-title" type="text" placeholder="Una idea, una reunión, algo que agradezco…" maxlength="90" /><label for="journal-body">Tu nota</label><textarea id="journal-body" rows="8" placeholder="Escribe sin tener que ordenarlo todo…"></textarea><div class="editor-footer"><span>Solo necesitas empezar por una frase.</span><button class="button button-dark" type="submit">Guardar nota <span>↗</span></button></div></form><div class="journal-entries-wrap"><div class="section-heading"><div><p class="eyebrow">TUS NOTAS</p><h2>Lo que queremos recordar</h2></div></div><div id="journal-entries" class="journal-entries"></div></div></div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+    <script type="module" src="firebase-sync.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+# Firebase deployment and access-control files are private configuration.
+firebase/
+firebase.json
+.firebaserc
+
+# Local OS/editor files
+.DS_Store
