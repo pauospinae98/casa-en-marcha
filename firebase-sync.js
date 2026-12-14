@@ -15,6 +15,7 @@ const storageFields = {
   'casa-marcha-projects-v1': 'projects',
   'casa-marcha-notes-v1': 'notes',
   'casa-marcha-plans-v1': 'plans',
+  'casa-marcha-reviews-v1': 'reviews',
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);

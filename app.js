@@ -13,31 +13,34 @@ const PROJECTS = [
   { id: 'social-sales', icon: '◎', title: 'Ventas por WhatsApp o TikTok', description: 'Probar un canal de venta con una tienda y una meta concreta.', status: 'Preparación', owner: 'Por definir', next: 'Elegir una tienda y un canal para el primer experimento.' },
   { id: 'academy', icon: '▤', title: 'Comunidad y academia', description: 'Estructurar el contenido y preparar la experiencia en Skool.', status: 'En espera', owner: 'En equipo', next: 'Definir el índice inicial de módulos y las primeras clases.' },
 ];
-const STORAGE = { habits: 'casa-marcha-habits-v1', projects: 'casa-marcha-projects-v1', notes: 'casa-marcha-notes-v1', plans: 'casa-marcha-plans-v1' };
+const STORAGE = { habits: 'casa-marcha-habits-v1', projects: 'casa-marcha-projects-v1', notes: 'casa-marcha-notes-v1', plans: 'casa-marcha-plans-v1', reviews: 'casa-marcha-reviews-v1' };
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 const write = (key, data) => { localStorage.setItem(key, JSON.stringify(data)); window.firebaseSync?.write(key, data); };
 let projects = read(STORAGE.projects, PROJECTS);
 let activeFilter = 'todos';
 let toastTimer;
 let plannerDate = localDateKey();
+let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let reviewWeekStart = startOfWeek(new Date());
 if (!localStorage.getItem(STORAGE.projects)) localStorage.setItem(STORAGE.projects, JSON.stringify(projects));
 
 function localDateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
-function currentHabits() { const state = read(STORAGE.habits, {}); return state[localDateKey()] || {}; }
-function setHabit(id, value) { const state = read(STORAGE.habits, {}); const key = localDateKey(); state[key] ||= {}; state[key][id] = value; write(STORAGE.habits, state); renderHabits(); }
+function currentHabits(date = plannerDate) { const state = read(STORAGE.habits, {}); return state[date] || {}; }
+function setHabit(id, value, date = plannerDate) { const state = read(STORAGE.habits, {}); state[date] ||= {}; state[date][id] = value; write(STORAGE.habits, state); renderHabits(date); }
 function escapeHtml(value='') { return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 function showToast(message) { const el = document.querySelector('#toast'); el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1800); }
 document.querySelector('#sync-button').addEventListener('click', () => window.firebaseSync ? window.firebaseSync.toggle() : showToast('La sincronización se activará al publicar el espacio familiar.'));
-window.addEventListener('firebase-sync-data', () => { projects = read(STORAGE.projects, PROJECTS); renderHabits(); renderHomeProjects(); renderProjects(); renderPlanner(); renderNotes(); });
+window.addEventListener('firebase-sync-data', () => { projects = read(STORAGE.projects, PROJECTS); renderHabits(); renderHomeProjects(); renderProjects(); renderPlanner(); renderCalendar(); renderWeeklyReview(); renderNotes(); });
 function dateLabel() { const now = new Date(); return new Intl.DateTimeFormat('es-CO', { weekday:'long', day:'numeric', month:'long' }).format(now).replace(/^./, c => c.toUpperCase()); }
-function renderHabits() {
-  const state = currentHabits();
+function renderHabits(date = plannerDate) {
+  const state = currentHabits(date);
+  const todayState = currentHabits(localDateKey());
   const checkedCount = HABITS.filter(h => state[h.id]).length;
   document.querySelector('#progress-number').textContent = `${checkedCount}/${HABITS.length}`;
   document.querySelector('#habit-list').innerHTML = HABITS.map(h => `<label class="habit-row ${state[h.id] ? 'checked' : ''}"><input type="checkbox" data-habit="${h.id}" ${state[h.id] ? 'checked' : ''} aria-label="Marcar ${escapeHtml(h.title)}"><span class="habit-icon">${h.icon}</span><span class="habit-row-copy"><strong>${escapeHtml(h.title)}</strong><small>${escapeHtml(h.detail)}</small></span></label>`).join('');
-  document.querySelector('#habit-summary').innerHTML = HABITS.filter(h => ['reading','counsel','consciousness','prayer-am'].includes(h.id)).map(h => `<article class="habit-mini"><div class="habit-mini-top"><span class="habit-icon">${h.icon}</span><button class="habit-check ${state[h.id] ? 'done' : ''}" data-habit="${h.id}" aria-label="Marcar ${escapeHtml(h.title)}">✓</button></div><p>${escapeHtml(h.title)}</p><small>${state[h.id] ? 'Listo por hoy' : 'Un paso a la vez'}</small></article>`).join('');
-  document.querySelectorAll('[data-habit]').forEach(el => el.addEventListener('change', () => setHabit(el.dataset.habit, el.type === 'checkbox' ? el.checked : !currentHabits()[el.dataset.habit])));
-  document.querySelectorAll('button.habit-check').forEach(el => el.addEventListener('click', () => setHabit(el.dataset.habit, !currentHabits()[el.dataset.habit])));
+  document.querySelector('#habit-summary').innerHTML = HABITS.filter(h => ['reading','counsel','consciousness','prayer-am'].includes(h.id)).map(h => `<article class="habit-mini"><div class="habit-mini-top"><span class="habit-icon">${h.icon}</span><button class="habit-check ${todayState[h.id] ? 'done' : ''}" data-habit="${h.id}" aria-label="Marcar ${escapeHtml(h.title)}">✓</button></div><p>${escapeHtml(h.title)}</p><small>${todayState[h.id] ? 'Listo por hoy' : 'Un paso a la vez'}</small></article>`).join('');
+  document.querySelectorAll('#habit-list [data-habit]').forEach(el => el.addEventListener('change', () => setHabit(el.dataset.habit, el.checked,date)));
+  document.querySelectorAll('button.habit-check').forEach(el => el.addEventListener('click', () => setHabit(el.dataset.habit, !todayState[el.dataset.habit],localDateKey())));
 }
 function statusClass(status) { return status === 'En marcha' ? '' : status === 'Preparación' ? 'prep' : 'wait'; }
 function renderHomeProjects() {
@@ -52,31 +55,59 @@ function renderProjects() {
   document.querySelectorAll('[data-project-owner]').forEach(el => el.addEventListener('change', () => updateProject(el.dataset.projectOwner, 'owner', el.value)));
 }
 function updateProject(id, key, value) { projects = projects.map(p => p.id === id ? {...p, [key]: value} : p); write(STORAGE.projects, projects); renderProjects(); renderHomeProjects(); showToast('Proyecto actualizado'); }
-function emptyPlan() { return { priorities: ['', '', ''], blocks: [], tasks: [], note: '' }; }
-function getPlan(date = plannerDate) { const plans = read(STORAGE.plans, {}); return {...emptyPlan(), ...(plans[date] || {})}; }
-function savePlan(date, plan) { const plans = read(STORAGE.plans, {}); plans[date] = plan; write(STORAGE.plans, plans); }
+function emptyPlan() { return { priorities: [{text:'',done:false},{text:'',done:false},{text:'',done:false}], tasks: [], note: '' }; }
+function normalizePlan(plan = {}) { return {...emptyPlan(), ...plan, priorities:(plan.priorities || emptyPlan().priorities).map(item => typeof item === 'string' ? {text:item,done:false} : {text:item?.text || '',done:Boolean(item?.done)}), tasks:plan.tasks || []}; }
+function getPlan(date = plannerDate) { return normalizePlan(read(STORAGE.plans, {})[date] || {}); }
+function savePlan(date, plan) { const plans = read(STORAGE.plans, {}); plans[date] = normalizePlan(plan); write(STORAGE.plans, plans); renderCalendar(); renderWeeklyReview(); }
 function newItemId() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()); }
 function renderPlanner() {
   const plan = getPlan();
   document.querySelector('#planner-date').value = plannerDate;
-  document.querySelector('#priority-inputs').innerHTML = plan.priorities.map((item, index) => `<label class="priority-input"><span>0${index+1}</span><input data-priority="${index}" value="${escapeHtml(item)}" placeholder="Lo más importante" maxlength="90" aria-label="Prioridad ${index+1}"></label>`).join('');
-  document.querySelector('#block-list').innerHTML = plan.blocks.length ? plan.blocks.map(item => `<div class="plan-item"><span class="plan-item-time">${escapeHtml(item.time || 'Flexible')}</span><input class="plan-item-copy" data-block-title="${item.id}" value="${escapeHtml(item.title)}" aria-label="Editar bloque"><button class="plan-item-delete" data-delete-block="${item.id}" aria-label="Quitar bloque">×</button></div>`).join('') : '<div class="planner-empty">Aún no has agregado bloques.</div>';
-  document.querySelector('#task-list').innerHTML = plan.tasks.length ? plan.tasks.map(item => `<div class="plan-item"><input type="checkbox" data-task-done="${item.id}" ${item.done ? 'checked' : ''} aria-label="Completar pendiente"><input class="plan-item-copy ${item.done ? 'completed' : ''}" data-task-title="${item.id}" value="${escapeHtml(item.title)}" aria-label="Editar pendiente"><button class="plan-item-delete" data-delete-task="${item.id}" aria-label="Quitar pendiente">×</button></div>`).join('') : '<div class="planner-empty">Todavía no hay pendientes para este día.</div>';
+  document.querySelector('#priority-inputs').innerHTML = plan.priorities.map((item,index) => `<label class="priority-input"><span>0${index+1}</span><input data-priority="${index}" value="${escapeHtml(item.text)}" placeholder="Lo más importante" maxlength="90" aria-label="Prioridad ${index+1}"><input class="priority-done" type="checkbox" data-priority-done="${index}" ${item.done?'checked':''} aria-label="Marcar prioridad ${index+1} cumplida"></label>`).join('');
+  document.querySelector('#task-list').innerHTML = plan.tasks.length ? plan.tasks.map(item => `<div class="plan-item"><input type="checkbox" data-task-done="${item.id}" ${item.done?'checked':''} aria-label="Completar pendiente"><input class="plan-item-copy ${item.done?'completed':''}" data-task-title="${item.id}" value="${escapeHtml(item.title)}" aria-label="Editar pendiente"><button class="plan-item-delete" data-delete-task="${item.id}" aria-label="Quitar pendiente">×</button></div>`).join('') : '<div class="planner-empty">Todavía no hay pendientes para esta fecha.</div>';
   document.querySelector('#plan-note').value = plan.note || '';
-  document.querySelectorAll('[data-priority]').forEach(input => input.addEventListener('change', () => { const next = getPlan(); next.priorities[Number(input.dataset.priority)] = input.value; savePlan(plannerDate, next); }));
-  document.querySelectorAll('[data-block-title]').forEach(input => input.addEventListener('change', () => { const next = getPlan(); next.blocks = next.blocks.map(item => item.id === input.dataset.blockTitle ? {...item, title: input.value} : item); savePlan(plannerDate, next); }));
-  document.querySelectorAll('[data-task-title]').forEach(input => input.addEventListener('change', () => { const next = getPlan(); next.tasks = next.tasks.map(item => item.id === input.dataset.taskTitle ? {...item, title: input.value} : item); savePlan(plannerDate, next); }));
-  document.querySelectorAll('[data-task-done]').forEach(input => input.addEventListener('change', () => { const next = getPlan(); next.tasks = next.tasks.map(item => item.id === input.dataset.taskDone ? {...item, done: input.checked} : item); savePlan(plannerDate, next); renderPlanner(); }));
-  document.querySelectorAll('[data-delete-block]').forEach(button => button.addEventListener('click', () => { const next = getPlan(); next.blocks = next.blocks.filter(item => item.id !== button.dataset.deleteBlock); savePlan(plannerDate, next); renderPlanner(); }));
-  document.querySelectorAll('[data-delete-task]').forEach(button => button.addEventListener('click', () => { const next = getPlan(); next.tasks = next.tasks.filter(item => item.id !== button.dataset.deleteTask); savePlan(plannerDate, next); renderPlanner(); }));
+  document.querySelectorAll('[data-priority]').forEach(input => input.addEventListener('change', () => { const next=getPlan(); next.priorities[Number(input.dataset.priority)].text=input.value; savePlan(plannerDate,next); }));
+  document.querySelectorAll('[data-priority-done]').forEach(input => input.addEventListener('change', () => { const next=getPlan(); next.priorities[Number(input.dataset.priorityDone)].done=input.checked; savePlan(plannerDate,next); renderPlanner(); }));
+  document.querySelectorAll('[data-task-title]').forEach(input => input.addEventListener('change', () => { const next=getPlan(); next.tasks=next.tasks.map(item=>item.id===input.dataset.taskTitle?{...item,title:input.value}:item); savePlan(plannerDate,next); }));
+  document.querySelectorAll('[data-task-done]').forEach(input => input.addEventListener('change', () => { const next=getPlan(); next.tasks=next.tasks.map(item=>item.id===input.dataset.taskDone?{...item,done:input.checked}:item); savePlan(plannerDate,next); renderPlanner(); }));
+  document.querySelectorAll('[data-delete-task]').forEach(button => button.addEventListener('click', () => { const next=getPlan(); next.tasks=next.tasks.filter(item=>item.id!==button.dataset.deleteTask); savePlan(plannerDate,next); renderPlanner(); }));
 }
-function shiftPlannerDate(days) { const [year, month, day] = plannerDate.split('-').map(Number); const date = new Date(year, month - 1, day); date.setDate(date.getDate() + days); plannerDate = localDateKey(date); renderPlanner(); }
-document.querySelector('#planner-date').addEventListener('change', event => { if (event.target.value) { plannerDate = event.target.value; renderPlanner(); } });
-document.querySelector('#previous-day').addEventListener('click', () => shiftPlannerDate(-1));
-document.querySelector('#next-day').addEventListener('click', () => shiftPlannerDate(1));
-document.querySelector('#block-form').addEventListener('submit', event => { event.preventDefault(); const title = document.querySelector('#block-title').value.trim(); const time = document.querySelector('#block-time').value; if (!title) return showToast('Escribe el bloque que quieres planear'); const plan = getPlan(); plan.blocks.push({id:newItemId(), time, title}); plan.blocks.sort((a,b) => (a.time || '99:99').localeCompare(b.time || '99:99')); savePlan(plannerDate, plan); event.target.reset(); renderPlanner(); });
-document.querySelector('#task-form').addEventListener('submit', event => { event.preventDefault(); const title = document.querySelector('#task-title').value.trim(); if (!title) return showToast('Escribe el pendiente que quieres agregar'); const plan = getPlan(); plan.tasks.push({id:newItemId(), title, done:false}); savePlan(plannerDate, plan); event.target.reset(); renderPlanner(); });
-document.querySelector('#plan-note').addEventListener('change', event => { const plan = getPlan(); plan.note = event.target.value; savePlan(plannerDate, plan); });
+function shiftPlannerDate(days) { const [year,month,day]=plannerDate.split('-').map(Number); const date=new Date(year,month-1,day); date.setDate(date.getDate()+days); plannerDate=localDateKey(date); renderPlanner(); renderHabits(plannerDate); }
+document.querySelector('#planner-date').addEventListener('change', event => { if(event.target.value){plannerDate=event.target.value;renderPlanner();renderHabits(plannerDate);} });
+document.querySelector('#previous-day').addEventListener('click',()=>shiftPlannerDate(-1));
+document.querySelector('#next-day').addEventListener('click',()=>shiftPlannerDate(1));
+document.querySelector('#task-form').addEventListener('submit', event => { event.preventDefault(); const title=document.querySelector('#task-title').value.trim(); if(!title)return showToast('Escribe el pendiente que quieres agregar'); const plan=getPlan(); plan.tasks.push({id:newItemId(),title,done:false}); savePlan(plannerDate,plan); event.target.reset(); renderPlanner(); });
+document.querySelector('#plan-note').addEventListener('change',event=>{const plan=getPlan();plan.note=event.target.value;savePlan(plannerDate,plan);});
+function startOfWeek(date) { const monday=new Date(date.getFullYear(),date.getMonth(),date.getDate()); monday.setDate(monday.getDate()-((monday.getDay()+6)%7)); return monday; }
+function shiftDate(date,days) { const result=new Date(date.getFullYear(),date.getMonth(),date.getDate()); result.setDate(result.getDate()+days); return result; }
+function formatShortDate(date) { return new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'short'}).format(date); }
+function dateIsPlanned(plan) { return plan.priorities.some(item=>item.text.trim()) || plan.tasks.length || plan.note.trim(); }
+function renderCalendar() {
+  const label=new Intl.DateTimeFormat('es-CO',{month:'long',year:'numeric'}).format(calendarMonth); document.querySelector('#calendar-month-label').textContent=label.replace(/^./,c=>c.toUpperCase());
+  const first=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1), start=shiftDate(first,-((first.getDay()+6)%7)), plans=read(STORAGE.plans,{});
+  document.querySelector('#calendar-grid').innerHTML=Array.from({length:42},(_,i)=>{const date=shiftDate(start,i),key=localDateKey(date),plan=normalizePlan(plans[key]||{});return `<button class="calendar-day ${date.getMonth()!==calendarMonth.getMonth()?'outside':''} ${key===localDateKey()?'today':''} ${key===plannerDate?'selected':''}" data-calendar-date="${key}"><span>${date.getDate()}</span>${dateIsPlanned(plan)?'<i aria-label="Tiene un plan"></i>':''}</button>`;}).join('');
+  document.querySelectorAll('[data-calendar-date]').forEach(button=>button.addEventListener('click',()=>{plannerDate=button.dataset.calendarDate;renderPlanner();renderHabits(plannerDate);setDayView('plan');}));
+  const upcoming=Object.entries(plans).filter(([date,raw])=>date>=localDateKey()&&normalizePlan(raw).tasks.some(task=>!task.done)).sort(([a],[b])=>a.localeCompare(b)).slice(0,8);
+  document.querySelector('#upcoming-list').innerHTML=upcoming.length?upcoming.map(([date,raw])=>{const plan=normalizePlan(raw);return `<article class="upcoming-day"><button data-open-date="${date}"><time>${new Intl.DateTimeFormat('es-CO',{weekday:'short',day:'numeric',month:'short'}).format(new Date(`${date}T12:00:00`))}</time><span>${plan.tasks.filter(task=>!task.done).length} pendiente(s)</span></button><ul>${plan.tasks.filter(task=>!task.done).map(task=>`<li>${escapeHtml(task.title)}</li>`).join('')}</ul></article>`;}).join(''):'<div class="empty-state">No hay tareas pendientes con fecha próxima.</div>';
+  document.querySelectorAll('[data-open-date]').forEach(button=>button.addEventListener('click',()=>{plannerDate=button.dataset.openDate;renderPlanner();renderHabits(plannerDate);setDayView('plan');}));
+}
+function renderWeeklyReview() {
+  const days=Array.from({length:7},(_,i)=>shiftDate(reviewWeekStart,i)),plans=read(STORAGE.plans,{}),habits=read(STORAGE.habits,{}),end=days[6]; document.querySelector('#review-range').textContent=`${formatShortDate(days[0])} – ${formatShortDate(end)}`;
+  let habitDone=0,prioritiesDone=0,prioritiesTotal=0,pending=0;
+  const data=days.map(date=>{const key=localDateKey(date),plan=normalizePlan(plans[key]||{}),dayHabits=habits[key]||{},priorities=plan.priorities.filter(item=>item.text.trim()),openTasks=plan.tasks.filter(item=>!item.done);habitDone+=HABITS.filter(item=>dayHabits[item.id]).length;prioritiesDone+=priorities.filter(item=>item.done).length;prioritiesTotal+=priorities.length;pending+=openTasks.length;return{date,key,plan,dayHabits,priorities,openTasks};});
+  document.querySelector('#review-summary').innerHTML=`<article><strong>${habitDone}/${HABITS.length*7}</strong><span>hábitos marcados</span></article><article><strong>${prioritiesDone}/${prioritiesTotal}</strong><span>prioridades cumplidas</span></article><article><strong>${pending}</strong><span>pendientes abiertos</span></article>`;
+  document.querySelector('#review-days').innerHTML=data.map(({date,key,plan,dayHabits,priorities,openTasks})=>`<article class="review-day"><button class="review-day-heading" data-review-date="${key}"><span><strong>${new Intl.DateTimeFormat('es-CO',{weekday:'long'}).format(date)}</strong><small>${formatShortDate(date)}</small></span><span class="review-tally">${HABITS.filter(item=>dayHabits[item.id]).length}/${HABITS.length} hábitos · ${priorities.filter(item=>item.done).length}/${priorities.length} prioridades</span></button>${priorities.length?`<div class="review-list"><b>Prioridades</b>${priorities.map(item=>`<p class="${item.done?'review-done':''}">${item.done?'✓':'○'} ${escapeHtml(item.text)}</p>`).join('')}</div>`:''}${openTasks.length?`<div class="review-list"><b>Quedó pendiente</b>${openTasks.map(item=>`<p>• ${escapeHtml(item.title)}</p>`).join('')}</div>`:plan.tasks.length?'<div class="review-list"><b>Todos los pendientes quedaron listos</b></div>':''}</article>`).join('');
+  document.querySelectorAll('[data-review-date]').forEach(button=>button.addEventListener('click',()=>{plannerDate=button.dataset.reviewDate;renderPlanner();renderHabits(plannerDate);setDayView('plan');}));
+  document.querySelector('#review-note').value=read(STORAGE.reviews,{})[localDateKey(reviewWeekStart)]||'';
+}
+function saveReviewNote(){const reviews=read(STORAGE.reviews,{});reviews[localDateKey(reviewWeekStart)]=document.querySelector('#review-note').value;write(STORAGE.reviews,reviews);}
+function setDayView(view){document.querySelectorAll('.day-panel').forEach(panel=>panel.classList.toggle('active',panel.id===`day-panel-${view}`));document.querySelectorAll('.day-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.dayView===view));if(view==='calendar')renderCalendar();if(view==='review')renderWeeklyReview();}
+document.querySelectorAll('.day-tab').forEach(tab=>tab.addEventListener('click',()=>setDayView(tab.dataset.dayView)));
+document.querySelector('#previous-month').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar();});
+document.querySelector('#next-month').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar();});
+document.querySelector('#previous-week').addEventListener('click',()=>{reviewWeekStart=shiftDate(reviewWeekStart,-7);renderWeeklyReview();});
+document.querySelector('#next-week').addEventListener('click',()=>{reviewWeekStart=shiftDate(reviewWeekStart,7);renderWeeklyReview();});
+document.querySelector('#review-note').addEventListener('change',saveReviewNote);
 function renderNotes() {
   const notes = read(STORAGE.notes, []);
   document.querySelector('#journal-entries').innerHTML = notes.length ? notes.map(n => `<article class="journal-entry"><button class="delete-entry" data-delete-note="${n.id}" aria-label="Eliminar nota">×</button><time>${escapeHtml(n.date)}</time><h3>${escapeHtml(n.title || 'Nota sin título')}</h3><p>${escapeHtml(n.body)}</p></article>`).join('') : '<div class="empty-state">Tus ideas y acuerdos aparecerán aquí.<br>Cuando quieras, escribe la primera nota.</div>';
@@ -89,4 +120,4 @@ document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('
 document.querySelector('#journal-form').addEventListener('submit', event => { event.preventDefault(); const title = document.querySelector('#journal-title').value.trim(); const body = document.querySelector('#journal-body').value.trim(); if (!body) { showToast('Escribe una nota antes de guardar'); return; } const notes = read(STORAGE.notes, []); notes.unshift({id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title, body, date: new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'short'}).format(new Date())}); write(STORAGE.notes, notes); event.target.reset(); renderNotes(); showToast('Nota guardada'); });
 document.querySelector('#today-label').textContent = dateLabel();
 document.querySelector('#project-count').textContent = projects.length;
-renderHabits(); renderHomeProjects(); renderProjects(); renderPlanner(); renderNotes();
+renderHabits(); renderHomeProjects(); renderProjects(); renderPlanner(); renderCalendar(); renderWeeklyReview(); renderNotes();
