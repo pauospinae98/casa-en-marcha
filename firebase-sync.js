@@ -13,6 +13,7 @@ const firebaseConfig = {
 const storageFields = {
   'casa-marcha-habits-v1': 'habits',
   'casa-marcha-projects-v1': 'projects',
+  'casa-marcha-project-details-v1': 'projectDetails',
   'casa-marcha-notes-v1': 'notes',
   'casa-marcha-plans-v1': 'plans',
   'casa-marcha-reviews-v1': 'reviews',
