@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
     <title>Hogar Mora Ospina</title>
-    <link rel="stylesheet" href="styles.css?v=20261215-2" />
+    <link rel="stylesheet" href="styles.css?v=20261215-4" />
   </head>
   <body>
     <div class="app-shell">
@@ -60,7 +60,7 @@
           <div class="page-intro"><p class="eyebrow">VISIÓN → ACCIÓN</p><h1>Nuestros proyectos</h1><p class="subheading">Un responsable y un próximo paso claro para cada iniciativa.</p></div>
           <div id="project-list-screen" class="project-list-screen">
           <section class="add-project-card"><div><p class="eyebrow">NUEVA INICIATIVA</p><h2>Agregar proyecto</h2></div><form id="project-create-form" class="project-create-form"><label>Nombre del proyecto<input id="new-project-title" maxlength="100" placeholder="Ej. Lanzamiento de nueva tienda" required></label><label>Descripción<textarea id="new-project-description" rows="2" maxlength="300" placeholder="¿Qué queremos lograr con este proyecto?" required></textarea></label><label>Responsable<select id="new-project-owner" aria-label="Responsable del nuevo proyecto"></select></label><button class="button button-dark" type="submit">Crear proyecto ＋</button></form></section>
-          <div class="project-toolbar"><div class="filter-pills"><button class="filter-pill active" data-filter="todos">Todos</button><button class="filter-pill" data-filter="En marcha">En marcha</button><button class="filter-pill" data-filter="Preparación">Preparación</button><button class="filter-pill" data-filter="En espera">En espera</button></div><span class="small-muted">Puedes editar los próximos pasos aquí</span></div>
+          <div class="project-toolbar"><div class="filter-pills"><button class="filter-pill active" data-filter="todos">Todos</button><button class="filter-pill" data-filter="En preparación">En preparación</button><button class="filter-pill" data-filter="Activo">Activo</button><button class="filter-pill" data-filter="Inactivo">Inactivo</button></div><span class="small-muted">Puedes editar los próximos pasos aquí</span></div>
           <div class="projects-list" id="projects-list"></div>
           <div class="note-card"><span>✦</span><p><strong>Una idea para la reunión:</strong> cada frente necesita una persona que lo lidere, un resultado acordado y los recursos para avanzar.</p></div>
           </div>
@@ -100,7 +100,7 @@
       </main>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261215-2"></script>
+    <script src="app.js?v=20261215-4"></script>
     <script type="module" src="firebase-sync.js"></script>
   </body>
 </html>
