@@ -55,3 +55,18 @@
 .schedule-subtasks li.is-done{color:#a19e95;text-decoration:line-through}
 @media(max-width:850px){.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form .task-date-field:first-child{grid-column:1/-1}.task-form .button{grid-column:1/-1}.project-task-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.project-task-row .task-title-field{grid-column:1/-1}.project-task-row .item-delete{grid-column:3;grid-row:1}}
 @media(max-width:600px){.task-form{grid-template-columns:1fr}.task-form .task-date-field:first-child,.task-form .button{grid-column:1}.project-task-row{grid-template-columns:minmax(0,1fr) 34px}.project-task-row .task-title-field,.project-task-row .task-date-field,.project-task-row select{grid-column:1}.project-task-row .item-delete{grid-column:2;grid-row:1}}
+
+.weekly-project-checklist{margin:14px 0;padding:16px 18px;border:1px solid #e9e7de;border-radius:12px;background:#f5f6f0}
+.weekly-project-heading h4{margin:0 0 4px;color:#36362f;font:700 17px Manrope,sans-serif}
+.weekly-project-heading .eyebrow{margin:0 0 5px}
+.weekly-project-heading p:last-child{margin:0;color:#89867d;font-size:13px}
+.weekly-project-list{display:grid;gap:6px;margin-top:12px}
+.weekly-project-item{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(100px,.45fr);align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#fffefa;cursor:pointer}
+.weekly-project-item input,.weekly-task-toggle input{accent-color:#66745a}
+.weekly-project-item>span{color:#55534b;font-size:14px}
+.weekly-project-item>span.is-done{color:#9d9a91;text-decoration:line-through}
+.weekly-project-item small{color:#89867d;font-size:12px;text-align:right}
+.weekly-project-empty{margin:10px 0 0;color:#89867d;font-size:13px}
+.weekly-task-toggle{display:flex;align-items:center;gap:4px;margin-left:2px;color:#737166;font-size:11px;white-space:nowrap;cursor:pointer}
+.weekly-task-toggle input{width:13px;height:13px;margin:0}
+@media(max-width:600px){.weekly-project-item{grid-template-columns:20px minmax(0,1fr)}.weekly-project-item small{grid-column:2;text-align:left}.weekly-task-toggle{font-size:10px}}
