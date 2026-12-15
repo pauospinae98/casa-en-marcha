@@ -70,3 +70,9 @@
 .weekly-task-toggle{display:flex;align-items:center;gap:4px;margin-left:2px;color:#737166;font-size:11px;white-space:nowrap;cursor:pointer}
 .weekly-task-toggle input{width:13px;height:13px;margin:0}
 @media(max-width:600px){.weekly-project-item{grid-template-columns:20px minmax(0,1fr)}.weekly-project-item small{grid-column:2;text-align:left}.weekly-task-toggle{font-size:10px}}
+
+.habit-form{grid-template-columns:minmax(130px,1fr) minmax(120px,1fr) minmax(125px,.75fr) auto;align-items:end}
+.habit-form select{width:100%;height:34px;min-width:0;border:1px solid #eae7df;border-radius:8px;background:#fcfbf8;padding:0 10px;color:#5d5a52;font:13px 'DM Sans',sans-serif}
+.habit-owner-field{display:flex;min-width:0;flex-direction:column;gap:3px;color:#8a877e;font-size:11px}
+.habit-form .button{height:34px;align-self:end}
+@media(max-width:720px){.habit-form{grid-template-columns:1fr}.habit-form .button{justify-self:start}.habit-owner-field{width:100%}}
