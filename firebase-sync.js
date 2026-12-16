@@ -176,10 +176,11 @@ function resolveSnapshot(cloud) {
 
     let chosen, stamp;
     if (localTime > cloudTime) {
-      chosen = local[field]; stamp = localTime;
+      chosen = mergeValues(local[field],cloud[field]); stamp = localTime;
       if (stable(chosen) !== stable(cloud[field])) toCloud[field] = chosen;
     } else if (cloudTime > localTime && localTime > 0) {
-      chosen = cloud[field]; stamp = cloudTime;
+      chosen = mergeValues(cloud[field],local[field]); stamp = cloudTime;
+      if (stable(chosen) !== stable(cloud[field])) { stamp = nextStamp(cloudTime,localTime); toCloud[field] = chosen; newTimes[field] = stamp; }
     } else if (!localTime && !cloudTime) {
       chosen = mergeValues(cloud[field], local[field]); stamp = nextStamp();
       if (stable(chosen) !== stable(cloud[field])) toCloud[field] = chosen;
