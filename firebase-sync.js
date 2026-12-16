@@ -109,7 +109,7 @@ onAuthStateChanged(auth, async user => {
     currentUser = null;
     stopListening?.();
     stopListening = null;
-    setStatus('Conectar para compartir');
+    setStatus('Activar sincronización');
     setSaveLabel('Guardado en este navegador por ahora');
     return;
   }
