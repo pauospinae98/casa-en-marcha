@@ -20,7 +20,7 @@ const write = (key, data) => { localStorage.setItem(key, JSON.stringify(data)); 
 let projects = read(STORAGE.projects, PROJECTS);
 let householdMembers = read(STORAGE.householdMembers, DEFAULT_MEMBERS);
 let habitDefinitions = read(STORAGE.habitDefinitions, {paula:PAULA_HABITS,brainer:[],equipo:[]});
-let plannerPersonId = 'paula';
+let plannerPersonId = 'equipo';
 let projectDetails = read(STORAGE.projectDetails, {});
 let selectedProjectId = null;
 let projectTab = 'tasks';
@@ -159,7 +159,7 @@ function getPlan(date = plannerDate,personId=plannerPersonId) { return normalize
 function savePlan(date, plan,personId=plannerPersonId) { const plans = read(STORAGE.plans, {}); plans[planKey(date,personId)] = {...normalizePlan(plan),ownerId:personId}; write(STORAGE.plans, plans); renderCalendar(); renderWeeklyReview(); }
 function newItemId() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()); }
 function renderPlanner() {
-  if(!householdMembers.some(member=>member.id===plannerPersonId))plannerPersonId='paula';
+  if(!householdMembers.some(member=>member.id===plannerPersonId))plannerPersonId='equipo';
   renderHousehold();
   const plan = getPlan();
   document.querySelector('#planner-date').value = plannerDate;
