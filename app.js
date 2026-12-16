@@ -50,6 +50,15 @@ function migrateLegacyData() {
   const definitions=read(STORAGE.habitDefinitions,{paula:PAULA_HABITS,brainer:[],equipo:[]});
   if(!definitions.paula){definitions.paula=PAULA_HABITS;changed=true;}
   for(const member of members) definitions[member.id] ||= [];
+  const teamHabits=definitions.equipo||[];
+  for(const habit of definitions.paula||[]){
+    const sameHabit=teamHabits.some(item=>item.id===habit.id||(item.title||'').trim().toLocaleLowerCase()===(habit.title||'').trim().toLocaleLowerCase()&&(item.detail||'').trim().toLocaleLowerCase()===(habit.detail||'').trim().toLocaleLowerCase());
+    if(sameHabit)continue;
+    const copy={...habit};
+    if(teamHabits.some(item=>item.id===copy.id))copy.id=newItemId();
+    teamHabits.push(copy); changed=true;
+  }
+  definitions.equipo=teamHabits;
   localStorage.setItem(STORAGE.habitDefinitions,JSON.stringify(definitions)); habitDefinitions=definitions;
   const habits=read(STORAGE.habits,{});
   for(const [date,record] of Object.entries(habits)) if(record&&Object.values(record).some(value=>typeof value==='boolean')) {habits[date]={paula:record};changed=true;}
