@@ -26,7 +26,7 @@ jobs:
       - name: Preparar sitio
         run: |
           mkdir _site
-          cp index.html styles.css app.js firebase-sync.js _site/
+          cp index.html styles.css app.js firebase-sync.js sync-core.js _site/
       - name: Subir sitio
         uses: actions/upload-pages-artifact@v3
         with:

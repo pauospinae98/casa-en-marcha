@@ -14,6 +14,7 @@ const PROJECTS = [
   { id: 'social-sales', icon: '◎', title: 'Ventas por WhatsApp o TikTok', description: 'Probar un canal de venta con una tienda y una meta concreta.', status: 'En preparación', owner: 'Por definir', next: 'Elegir una tienda y un canal para el primer experimento.' },
   { id: 'academy', icon: '▤', title: 'Comunidad y academia', description: 'Estructurar el contenido y preparar la experiencia en Skool.', status: 'Inactivo', owner: 'Equipo', next: 'Definir el índice inicial de módulos y las primeras clases.' },
 ];
+window.casaDefaults = {members:DEFAULT_MEMBERS, projects:PROJECTS, habits:PAULA_HABITS};
 const STORAGE = { habits: 'casa-marcha-habits-v1', householdMembers:'casa-marcha-household-members-v1', habitDefinitions:'casa-marcha-habit-definitions-v1', projects: 'casa-marcha-projects-v1', projectDetails: 'casa-marcha-project-details-v1', notes: 'casa-marcha-notes-v1', plans: 'casa-marcha-plans-v1', reviews: 'casa-marcha-reviews-v1' };
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 const write = (key, data) => { localStorage.setItem(key, JSON.stringify(data)); window.firebaseSync?.write(key, data); };
@@ -51,7 +52,8 @@ function migrateLegacyData() {
   if(!definitions.paula){definitions.paula=PAULA_HABITS;changed=true;}
   for(const member of members) definitions[member.id] ||= [];
   const teamHabits=definitions.equipo||[];
-  for(const habit of definitions.paula||[]){
+  const copyPaulaToTeam=!localStorage.getItem('casa-marcha-team-habits-copied-v1'); localStorage.setItem('casa-marcha-team-habits-copied-v1','1');
+  for(const habit of copyPaulaToTeam?(definitions.paula||[]):[]){
     const sameHabit=teamHabits.some(item=>item.id===habit.id||(item.title||'').trim().toLocaleLowerCase()===(habit.title||'').trim().toLocaleLowerCase()&&(item.detail||'').trim().toLocaleLowerCase()===(habit.detail||'').trim().toLocaleLowerCase());
     if(sameHabit)continue;
     const copy={...habit};
@@ -76,7 +78,9 @@ function migrateLegacyData() {
 }
 function showToast(message) { const el = document.querySelector('#toast'); el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1800); }
 document.querySelector('#sync-button').addEventListener('click', () => window.firebaseSync ? window.firebaseSync.toggle() : showToast('La sincronización se activará al publicar el espacio familiar.'));
-window.addEventListener('firebase-sync-data', () => { const migrated=migrateLegacyData(); householdMembers=read(STORAGE.householdMembers,DEFAULT_MEMBERS); habitDefinitions=read(STORAGE.habitDefinitions,{}); projects = read(STORAGE.projects, PROJECTS); projectDetails = read(STORAGE.projectDetails, {}); if(migrated){for(const key of [STORAGE.householdMembers,STORAGE.habitDefinitions,STORAGE.habits,STORAGE.plans,STORAGE.projects,STORAGE.projectDetails])window.firebaseSync?.write(key,read(key,{}));} renderHousehold(); renderHabits(); renderHomeProjects(); renderProjects(); renderProjectDetail(); renderPlanner(); renderCalendar(); renderWeeklyReview(); renderNotes(); });
+// Datos recibidos de la nube: solo se recargan y se muestran. No se migran ni se reescriben aquí,
+// para no reenviar colecciones completas ni resucitar registros eliminados por la otra cuenta.
+window.addEventListener('firebase-sync-data', () => { householdMembers=read(STORAGE.householdMembers,DEFAULT_MEMBERS); habitDefinitions=read(STORAGE.habitDefinitions,{}); for(const member of householdMembers) habitDefinitions[member.id] ||= []; projects = read(STORAGE.projects, PROJECTS); projectDetails = read(STORAGE.projectDetails, {}); renderHousehold(); renderHabits(); renderHomeProjects(); renderProjects(); renderProjectDetail(); renderPlanner(); renderCalendar(); renderWeeklyReview(); renderNotes(); });
 function dateLabel() { const now = new Date(); return new Intl.DateTimeFormat('es-CO', { weekday:'long', day:'numeric', month:'long' }).format(now).replace(/^./, c => c.toUpperCase()); }
 function renderHabits(date = plannerDate) {
   const habits=habitList(), state=currentHabits(date), checkedCount=habits.filter(h=>state[h.id]).length, person=householdName(plannerPersonId);
