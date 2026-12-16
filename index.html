@@ -66,8 +66,6 @@
           </div>
           <div id="project-detail-screen" class="project-detail-screen">
             <button class="back-to-projects" id="back-to-projects">← Todos los proyectos</button>
-            <div class="project-detail-header"><div><p class="eyebrow" id="detail-project-status"></p><h2 id="detail-project-title"></h2><p id="detail-project-description"></p></div><span class="project-icon" id="detail-project-icon"></span></div>
-            <div class="project-detail-meta"><div><span>Responsable</span><strong id="detail-project-owner"></strong></div><div><span>Próximo paso</span><strong id="detail-project-next"></strong></div></div>
             <div class="project-overview" id="project-overview"></div>
             <div class="project-detail-tabs" role="tablist" aria-label="Organización del proyecto"><button class="project-detail-tab active" data-project-tab="tasks">Tareas</button><button class="project-detail-tab" data-project-tab="timeline">Cronograma</button><button class="project-detail-tab" data-project-tab="log">Bitácora</button></div>
             <div class="project-detail-panel active" id="project-panel-tasks"><div class="detail-panel-heading"><div><p class="eyebrow">ACCIONES Y RESPONSABLES</p><h3>Tareas del proyecto</h3><p class="task-edit-hint">Crea una tarea y luego elige <strong>＋ Agregar subtareas</strong> para dividirla en pasos pequeños. El nombre se guarda al salir del campo. Usa × para borrar una tarea o subtarea. Marca las tareas recurrentes para incluirlas en el checklist semanal.</p></div></div><form class="project-form task-form" id="project-task-form"><label class="task-date-field"><span>Tarea</span><input id="project-task-title" placeholder="Nueva tarea" maxlength="120" aria-label="Nombre de la tarea" required></label><label class="task-date-field"><span>Responsable</span><select id="project-task-owner" aria-label="Responsable"></select></label><label class="task-date-field"><span>Estado</span><select id="project-task-status" aria-label="Estado"><option>Por hacer</option><option>En curso</option><option>Hecha</option><option>En espera</option></select></label><button class="button button-dark" type="submit">Agregar tarea ＋</button></form><div id="project-weekly-checklist"></div><div id="project-task-list" class="project-task-list"></div></div>
@@ -100,7 +98,7 @@
       </main>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261216-2"></script>
+    <script src="app.js?v=20261216-3"></script>
     <script type="module" src="firebase-sync.js?v=20261216-2"></script>
   </body>
 </html>

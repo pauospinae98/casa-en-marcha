@@ -77,4 +77,3 @@
 .habit-form .button{height:34px;align-self:end}
 @media(max-width:720px){.habit-form{grid-template-columns:1fr}.habit-form .button{justify-self:start}.habit-owner-field{width:100%}}
 
-.project-detail-header[hidden],.project-detail-meta[hidden]{display:none}
