@@ -4774,3 +4774,39 @@ body.sheet-open { overflow: hidden; }
   .tasks-actions { flex-direction: column-reverse; }
   .tasks-actions .button { justify-content: center; min-height: 44px; }
 }
+.chip-repeat.repeat-daily { background: #e6f0e1; color: #4f6c41; }
+.chip-repeat.repeat-weekly { background: #e7eef7; color: #44617f; }
+.chip-repeat.repeat-monthly { background: #eee9f4; color: #6a5a82; }
+.day-task-section { margin-top: 14px; }
+.day-task-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px 2px;
+  font: 700 13px Manrope, sans-serif;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #6f6d64;
+}
+.day-task-section h4 span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.day-task-section h4 small {
+  margin-left: auto;
+  color: #a19e94;
+  font: 600 12px "DM Sans", sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.section-daily h4 { color: #4f6c41; }
+.section-daily h4 span { background: #e6f0e1; }
+.section-weekly h4 { color: #44617f; }
+.section-weekly h4 span { background: #e7eef7; }
+.section-monthly h4 { color: #6a5a82; }
+.section-monthly h4 span { background: #eee9f4; }
+.day-task-section .task-group-list { margin-top: 0 !important; }
