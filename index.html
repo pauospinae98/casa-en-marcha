@@ -5,100 +5,691 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
     <title>Hogar Mora Ospina</title>
-    <link rel="stylesheet" href="styles.css?v=20261216-v3" />
+    <link rel="stylesheet" href="styles.css?v=20261217-r1" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <a class="brand" href="#inicio" aria-label="Hogar Mora Ospina, inicio">
           <span class="brand-mark">⌂</span>
-          <span><strong>Hogar Mora Ospina</strong><small>Visión compartida</small></span>
+          <span
+            ><strong>Hogar Mora Ospina</strong
+            ><small>Visión compartida</small></span
+          >
         </a>
         <nav class="main-nav" aria-label="Navegación principal">
-          <button class="nav-link active" data-view="inicio"><span>⌂</span> Inicio</button>
-          <button class="nav-link" data-view="proyectos"><span>◈</span> Proyectos <b id="project-count">4</b></button>
-          <button class="nav-link" data-view="mi-dia"><span>☼</span> Mi día</button>
-          <button class="nav-link" data-view="bitacora"><span>✎</span> Bitácora</button>
+          <button class="nav-link active" data-view="inicio">
+            <span>⌂</span> Inicio
+          </button>
+          <button class="nav-link" data-view="proyectos">
+            <span>◈</span> Proyectos <b id="project-count">4</b>
+          </button>
+          <button class="nav-link" data-view="mi-dia">
+            <span>☼</span> Mi día
+          </button>
+          <button class="nav-link" data-view="bitacora">
+            <span>✎</span> Bitácora
+          </button>
         </nav>
         <div class="sidebar-bottom">
-          <div class="home-note"><span>♡</span><p>Avanzar con intención,<br />vivir con presencia.</p></div>
+          <div class="home-note">
+            <span>♡</span>
+            <p>Avanzar con intención,<br />vivir con presencia.</p>
+          </div>
           <span class="version-label">PRIMERA VERSIÓN</span>
         </div>
       </aside>
 
       <main class="main-content">
         <header class="topbar">
-          <div class="mobile-brand"><span class="brand-mark">⌂</span><strong>Hogar Mora Ospina</strong></div>
+          <div class="mobile-brand">
+            <span class="brand-mark">⌂</span><strong>Hogar Mora Ospina</strong>
+          </div>
           <div class="topbar-spacer"></div>
-          <div class="date-chip"><span class="live-dot"></span><span id="today-label"></span></div>
+          <div class="date-chip">
+            <span class="live-dot"></span><span id="today-label"></span>
+          </div>
         </header>
 
         <section class="view active" id="view-inicio">
           <div class="welcome-row">
-            <div><p class="eyebrow">UN PASO A LA VEZ</p><h1>Hola, familia <span>♡</span></h1><p class="subheading">Una casa, una visión y espacio para lo que importa.</p></div>
-            <button class="button button-light" data-go="mi-dia">Ver mi día <span>→</span></button>
+            <div>
+              <p class="eyebrow">UN PASO A LA VEZ</p>
+              <h1>Hola, familia <span>♡</span></h1>
+              <p class="subheading">
+                Una casa, una visión y espacio para lo que importa.
+              </p>
+            </div>
+            <button class="button button-light" data-go="mi-dia">
+              Ver mi día <span>→</span>
+            </button>
           </div>
-          <div class="quote-card"><div class="quote-icon">✦</div><div><p>Hoy no tenemos que resolverlo todo.</p><span>Elijamos el siguiente paso que sí podemos dar.</span></div><span class="quote-sparkle">✧</span></div>
+          <div class="quote-card">
+            <div class="quote-icon">✦</div>
+            <div>
+              <p>Hoy no tenemos que resolverlo todo.</p>
+              <span>Elijamos el siguiente paso que sí podemos dar.</span>
+            </div>
+            <span class="quote-sparkle">✧</span>
+          </div>
 
-          <div class="section-heading"><div><p class="eyebrow">HOY EN CASA</p><h2>Hábitos que te sostienen</h2></div><button class="text-button" data-go="mi-dia">Ver lista completa <span>→</span></button></div>
+          <section class="home-today" id="home-today"></section>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">HOY EN CASA</p>
+              <h2>Hábitos que te sostienen</h2>
+            </div>
+            <button class="text-button" data-go="mi-dia">
+              Ver lista completa <span>→</span>
+            </button>
+          </div>
           <div class="habit-summary" id="habit-summary"></div>
 
-          <div class="section-heading home-rhythm-heading"><div><p class="eyebrow">UN RITMO CON INTENCIÓN</p><h2>Pequeños momentos para el día</h2></div></div>
-          <div class="day-aside home-rituals"><div class="aside-card morning"><div class="aside-icon">☀</div><p class="eyebrow">AL EMPEZAR</p><h3>Conectar</h3><p>Soltar o hacer el ejercicio de vacío, orar y agradecer.</p></div><div class="aside-card learning"><div class="aside-icon">✧</div><p class="eyebrow">EN ALGÚN ESPACIO</p><h3>Nutrir la mente</h3><p>Leer, ver el Consejo Millonario y avanzar 20 minutos en tu ruta.</p></div><div class="aside-card night"><div class="aside-icon">☾</div><p class="eyebrow">AL CERRAR EL DÍA</p><h3>Volver a agradecer</h3><p>Un momento de oración y gratitud, como te sea posible.</p></div></div>
-          <div class="movement-note"><span>♡</span><p><strong>Mover el cuerpo:</strong> es una forma de cuidar tu energía, tu ánimo y tu bienestar. Elige una actividad que disfrutes y puedas integrar a tu día.</p></div>
+          <div class="section-heading home-rhythm-heading">
+            <div>
+              <p class="eyebrow">UN RITMO CON INTENCIÓN</p>
+              <h2>Pequeños momentos para el día</h2>
+            </div>
+          </div>
+          <div class="day-aside home-rituals">
+            <div class="aside-card morning">
+              <div class="aside-icon">☀</div>
+              <p class="eyebrow">AL EMPEZAR</p>
+              <h3>Conectar</h3>
+              <p>Soltar o hacer el ejercicio de vacío, orar y agradecer.</p>
+            </div>
+            <div class="aside-card learning">
+              <div class="aside-icon">✧</div>
+              <p class="eyebrow">EN ALGÚN ESPACIO</p>
+              <h3>Nutrir la mente</h3>
+              <p>
+                Leer, ver el Consejo Millonario y avanzar 20 minutos en tu ruta.
+              </p>
+            </div>
+            <div class="aside-card night">
+              <div class="aside-icon">☾</div>
+              <p class="eyebrow">AL CERRAR EL DÍA</p>
+              <h3>Volver a agradecer</h3>
+              <p>Un momento de oración y gratitud, como te sea posible.</p>
+            </div>
+          </div>
+          <div class="movement-note">
+            <span>♡</span>
+            <p>
+              <strong>Mover el cuerpo:</strong> es una forma de cuidar tu
+              energía, tu ánimo y tu bienestar. Elige una actividad que
+              disfrutes y puedas integrar a tu día.
+            </p>
+          </div>
 
-          <div class="section-heading project-heading"><div><p class="eyebrow">EN MOVIMIENTO</p><h2>Proyectos de la familia</h2></div><button class="text-button" data-go="proyectos">Ver proyectos <span>→</span></button></div>
+          <div class="section-heading project-heading">
+            <div>
+              <p class="eyebrow">EN MOVIMIENTO</p>
+              <h2>Proyectos de la familia</h2>
+            </div>
+            <button class="text-button" data-go="proyectos">
+              Ver proyectos <span>→</span>
+            </button>
+          </div>
           <div class="project-grid" id="home-projects"></div>
           <div class="bottom-row">
-            <article class="panel next-step-panel"><div class="panel-icon warm">↗</div><div><p class="eyebrow">UN BUEN SIGUIENTE PASO</p><h3>Conversar y repartir la cancha</h3><p>Acordar qué resultado lideras, qué accesos necesitas y qué decisiones puedes tomar.</p></div><button class="round-arrow" data-go="proyectos" aria-label="Ir a proyectos">→</button></article>
-            <article class="panel journal-prompt"><div><p class="eyebrow">IDEAS Y ACUERDOS</p><h3>¿Qué tienes en la cabeza?</h3><p>Guarda una idea, una decisión o algo que quieras conversar.</p></div><button class="button button-dark" data-go="bitacora">Escribir una nota <span>＋</span></button></article>
+            <article class="panel next-step-panel">
+              <div class="panel-icon warm">↗</div>
+              <div>
+                <p class="eyebrow">UN BUEN SIGUIENTE PASO</p>
+                <h3>Conversar y repartir la cancha</h3>
+                <p>
+                  Acordar qué resultado lideras, qué accesos necesitas y qué
+                  decisiones puedes tomar.
+                </p>
+              </div>
+              <button
+                class="round-arrow"
+                data-go="proyectos"
+                aria-label="Ir a proyectos"
+              >
+                →
+              </button>
+            </article>
+            <article class="panel journal-prompt">
+              <div>
+                <p class="eyebrow">IDEAS Y ACUERDOS</p>
+                <h3>¿Qué tienes en la cabeza?</h3>
+                <p>
+                  Guarda una idea, una decisión o algo que quieras conversar.
+                </p>
+              </div>
+              <button class="button button-dark" data-go="bitacora">
+                Escribir una nota <span>＋</span>
+              </button>
+            </article>
           </div>
-          <footer class="page-footer"><span>Hogar Mora Ospina · avanzar en equipo, con amor y con calma.</span><button class="sync-button sync-link" id="sync-button"><span class="sync-dot"></span><span id="sync-button-label">Activar sincronización</span></button></footer>
+          <footer class="page-footer">
+            <span
+              >Hogar Mora Ospina · avanzar en equipo, con amor y con
+              calma.</span
+            ><button class="sync-button sync-link" id="sync-button">
+              <span class="sync-dot"></span
+              ><span id="sync-button-label">Activar sincronización</span>
+            </button>
+          </footer>
         </section>
 
         <section class="view" id="view-proyectos">
-          <div class="page-intro"><p class="eyebrow">VISIÓN → ACCIÓN</p><h1>Nuestros proyectos</h1><p class="subheading">Un responsable y un próximo paso claro para cada iniciativa.</p></div>
+          <div class="page-intro">
+            <p class="eyebrow">VISIÓN → ACCIÓN</p>
+            <h1>Nuestros proyectos</h1>
+            <p class="subheading">
+              Un responsable y un próximo paso claro para cada iniciativa.
+            </p>
+          </div>
           <div id="project-list-screen" class="project-list-screen">
-          <section class="add-project-card"><div><p class="eyebrow">NUEVA INICIATIVA</p><h2>Agregar proyecto</h2></div><form id="project-create-form" class="project-create-form"><label>Nombre del proyecto<input id="new-project-title" maxlength="100" placeholder="Ej. Lanzamiento de nueva tienda" required></label><label>Descripción<textarea id="new-project-description" rows="2" maxlength="300" placeholder="¿Qué queremos lograr con este proyecto?" required></textarea></label><label>Responsable<select id="new-project-owner" aria-label="Responsable del nuevo proyecto"></select></label><button class="button button-dark" type="submit">Crear proyecto ＋</button></form></section>
-          <div class="project-toolbar"><div class="filter-pills"><button class="filter-pill active" data-filter="todos">Todos</button><button class="filter-pill" data-filter="En preparación">En preparación</button><button class="filter-pill" data-filter="Activo">Activo</button><button class="filter-pill" data-filter="Inactivo">Inactivo</button></div><span class="small-muted">Puedes editar los próximos pasos aquí</span></div>
-          <div class="projects-list" id="projects-list"></div>
-          <div class="note-card"><span>✦</span><p><strong>Una idea para la reunión:</strong> cada frente necesita una persona que lo lidere, un resultado acordado y los recursos para avanzar.</p></div>
+            <div class="project-toolbar">
+              <div class="filter-pills">
+                <button class="filter-pill active" data-filter="todos">Todos</button
+                ><button class="filter-pill" data-filter="En preparación">En preparación</button
+                ><button class="filter-pill" data-filter="Activo">Activo</button
+                ><button class="filter-pill" data-filter="Inactivo">Inactivo</button>
+              </div>
+              <button class="button button-dark" id="open-project-sheet" type="button">＋ Nuevo proyecto</button>
+            </div>
+            <div class="projects-list" id="projects-list"></div>
           </div>
           <div id="project-detail-screen" class="project-detail-screen" hidden>
-            <button class="back-to-projects" id="back-to-projects">← Todos los proyectos</button>
+            <button class="back-to-projects" id="back-to-projects">
+              ← Todos los proyectos
+            </button>
+            <header class="project-detail-head" id="project-detail-head"></header>
             <div class="project-overview" id="project-overview"></div>
-            <div class="project-detail-tabs" role="tablist" aria-label="Organización del proyecto"><button class="project-detail-tab active" data-project-tab="tasks">Tareas</button><button class="project-detail-tab" data-project-tab="timeline">Cronograma</button><button class="project-detail-tab" data-project-tab="log">Bitácora</button></div>
-            <div class="project-detail-panel active" id="project-panel-tasks"><div class="detail-panel-heading"><div><p class="eyebrow">ACCIONES Y RESPONSABLES</p><h3>Tareas del proyecto</h3><p class="task-edit-hint">Crea una tarea y luego elige <strong>＋ Agregar subtareas</strong> para dividirla en pasos pequeños. El nombre se guarda al salir del campo. Usa × para borrar una tarea o subtarea. Marca las tareas recurrentes para incluirlas en el checklist semanal.</p></div></div><form class="project-form task-form" id="project-task-form"><label class="task-date-field"><span>Tarea</span><input id="project-task-title" placeholder="Nueva tarea" maxlength="120" aria-label="Nombre de la tarea" required></label><label class="task-date-field"><span>Responsable</span><select id="project-task-owner" aria-label="Responsable"></select></label><label class="task-date-field"><span>Estado</span><select id="project-task-status" aria-label="Estado"><option>Por hacer</option><option>En curso</option><option>Hecha</option><option>En espera</option></select></label><button class="button button-dark" type="submit">Agregar tarea ＋</button></form><div id="project-weekly-checklist"></div><div id="project-task-list" class="project-task-list"></div></div>
-            <div class="project-detail-panel" id="project-panel-timeline"><div class="detail-panel-heading"><div><p class="eyebrow">FECHAS IMPORTANTES</p><h3>Hitos, reuniones y entregas</h3></div></div><form class="project-form timeline-form" id="project-event-form"><input id="project-event-title" placeholder="Ej. reunión de revisión" maxlength="100" aria-label="Nombre del hito o evento" required><input id="project-event-date" type="date" aria-label="Fecha del evento" required><select id="project-event-type" aria-label="Tipo de evento"><option>Hito</option><option>Reunión</option><option>Entrega</option><option>Recordatorio</option></select><select id="project-event-owner" aria-label="Responsable del evento"></select><input id="project-event-description" placeholder="Detalle breve (opcional)" maxlength="180" aria-label="Detalle del evento"><button class="button button-dark" type="submit">Agregar al cronograma ＋</button></form><div id="project-event-list" class="project-event-list"></div></div>
-            <div class="project-detail-panel" id="project-panel-log"><div class="detail-panel-heading"><div><p class="eyebrow">ACUERDOS Y APRENDIZAJES</p><h3>Bitácora del proyecto</h3></div></div><form class="project-form project-log-form" id="project-log-form"><input id="project-log-title" placeholder="Título de la nota" maxlength="100" aria-label="Título de la nota" required><input id="project-log-date" type="date" aria-label="Fecha de la nota" required><textarea id="project-log-body" placeholder="¿Qué pasó o qué queremos recordar?" maxlength="1000" aria-label="Contenido de la nota" required></textarea><button class="button button-dark" type="submit">Guardar nota ＋</button></form><div id="project-log-list" class="project-log-list"></div></div>
+            <div
+              class="project-detail-tabs"
+              role="tablist"
+              aria-label="Organización del proyecto"
+            >
+              <button
+                class="project-detail-tab active"
+                data-project-tab="tasks"
+              >
+                Tareas</button
+              ><button class="project-detail-tab" data-project-tab="timeline">
+                Cronograma</button
+              ><button class="project-detail-tab" data-project-tab="log">
+                Bitácora
+              </button>
+            </div>
+            <div class="project-detail-panel active" id="project-panel-tasks">
+              <div class="tasks-toolbar">
+                <div class="task-owner-filter" id="task-owner-filter" aria-label="Filtrar por responsable"></div>
+                <button class="button button-dark new-task-button" id="open-task-sheet" type="button">＋ Nueva tarea</button>
+              </div>
+              <div id="project-task-list" class="project-task-list"></div>
+            </div>
+            <div class="project-detail-panel" id="project-panel-timeline">
+              <div class="detail-panel-heading">
+                <div>
+                  <p class="eyebrow">FECHAS IMPORTANTES</p>
+                  <h3>Hitos, reuniones y entregas</h3>
+                </div>
+              </div>
+              <form class="project-form timeline-form" id="project-event-form">
+                <input
+                  id="project-event-title"
+                  placeholder="Ej. reunión de revisión"
+                  maxlength="100"
+                  aria-label="Nombre del hito o evento"
+                  required
+                /><input
+                  id="project-event-date"
+                  type="date"
+                  aria-label="Fecha del evento"
+                  required
+                /><select id="project-event-type" aria-label="Tipo de evento">
+                  <option>Hito</option>
+                  <option>Reunión</option>
+                  <option>Entrega</option>
+                  <option>Recordatorio</option></select
+                ><select
+                  id="project-event-owner"
+                  aria-label="Responsable del evento"
+                ></select
+                ><input
+                  id="project-event-description"
+                  placeholder="Detalle breve (opcional)"
+                  maxlength="180"
+                  aria-label="Detalle del evento"
+                /><button class="button button-dark" type="submit">
+                  Agregar al cronograma ＋
+                </button>
+              </form>
+              <div id="project-event-list" class="project-event-list"></div>
+            </div>
+            <div class="project-detail-panel" id="project-panel-log">
+              <div class="detail-panel-heading">
+                <div>
+                  <p class="eyebrow">ACUERDOS Y APRENDIZAJES</p>
+                  <h3>Bitácora del proyecto</h3>
+                </div>
+              </div>
+              <form class="project-form project-log-form" id="project-log-form">
+                <input
+                  id="project-log-title"
+                  placeholder="Título de la nota"
+                  maxlength="100"
+                  aria-label="Título de la nota"
+                  required
+                /><input
+                  id="project-log-date"
+                  type="date"
+                  aria-label="Fecha de la nota"
+                  required
+                /><textarea
+                  id="project-log-body"
+                  placeholder="¿Qué pasó o qué queremos recordar?"
+                  maxlength="1000"
+                  aria-label="Contenido de la nota"
+                  required
+                ></textarea
+                ><button class="button button-dark" type="submit">
+                  Guardar nota ＋
+                </button>
+              </form>
+              <div id="project-log-list" class="project-log-list"></div>
+            </div>
           </div>
         </section>
 
         <section class="view" id="view-mi-dia">
-          <div class="page-intro day-intro"><div><p class="eyebrow">RITMO FLEXIBLE</p><h1>Mi día</h1><p class="subheading">Tus no negociables, distribuidos alrededor de la vida real.</p></div><div class="day-progress"><strong id="progress-number">0/7</strong><span>hábitos del día</span></div></div>
-          <section class="household-card"><div class="household-card-heading"><div><p class="eyebrow">NUESTRO EQUIPO</p><h2>Hogar Mora Ospina</h2><p>Asigna planes, tareas y hábitos a quien los lleva.</p></div><span class="household-mark">⌂</span></div><div id="household-members" class="household-members"></div><form id="member-form" class="member-form"><input id="member-name" maxlength="40" placeholder="Nombre de quien se suma al hogar" aria-label="Nombre de nuevo miembro" required><button class="button button-light" type="submit">Agregar persona ＋</button></form></section>
-          <div class="day-tabs" role="tablist" aria-label="Organización del día"><button class="day-tab active" data-day-view="plan">Plan del día</button><button class="day-tab" data-day-view="calendar">Calendario</button><button class="day-tab" data-day-view="review">Revisión semanal</button></div>
+          <div class="page-intro day-intro">
+            <div>
+              <p class="eyebrow">RITMO FLEXIBLE</p>
+              <h1>Mi día</h1>
+              <p class="subheading">
+                Tus no negociables, distribuidos alrededor de la vida real.
+              </p>
+            </div>
+            <div class="day-progress">
+              <strong id="progress-number">0/7</strong
+              ><span>hábitos del día</span>
+            </div>
+          </div>
+          <div class="person-switch" id="person-switch" aria-label="¿De quién es el día?"></div>
+          <div
+            class="day-tabs"
+            role="tablist"
+            aria-label="Organización del día"
+          >
+            <button class="day-tab active" data-day-view="plan">
+              Plan del día</button
+            ><button class="day-tab" data-day-view="calendar">Calendario</button
+            ><button class="day-tab" data-day-view="review">
+              Revisión semanal
+            </button>
+          </div>
           <div class="day-panel active" id="day-panel-plan">
-          <div class="planner-card">
-            <div class="planner-header"><div><p class="eyebrow">PLAN CON INTENCIÓN</p><h2>Planeemos este día</h2><p>Guarda el plan en una fecha para volver a él cuando lo necesites.</p><span class="local-save-label">Guardado en este navegador por ahora</span></div><div class="planner-date-controls"><label class="plan-owner-control">Planeación de<select id="planner-owner" aria-label="Persona responsable del plan"></select></label><button class="date-step" id="previous-day" aria-label="Día anterior">←</button><input id="planner-date" type="date" aria-label="Fecha del plan"><button class="date-step" id="next-day" aria-label="Día siguiente">→</button></div></div>
-            <div class="priorities-block"><div class="planner-section-title"><span class="planner-icon priority-icon">✦</span><div><h3>Mis tres prioridades</h3><p>Al final del día puedes marcar cuáles se cumplieron.</p></div></div><div class="priority-inputs" id="priority-inputs"></div></div>
-            <div class="planner-section task-section"><div class="planner-section-title"><span class="planner-icon task-icon">✓</span><div><h3>Pendientes de esta fecha</h3><p>Lo que agregues aparecerá en el calendario y en la revisión semanal.</p></div></div><form class="planner-add-row" id="task-form"><input id="task-title" type="text" placeholder="¿Qué necesitas hacer ese día?" maxlength="100" aria-label="Nuevo pendiente para esta fecha"><button type="submit" aria-label="Agregar pendiente">＋</button></form><div class="planner-items" id="task-list"></div></div>
-            <div class="plan-note-row"><label for="plan-note">Nota o intención del día <span>opcional</span></label><textarea id="plan-note" rows="2" placeholder="¿Qué quiero recordar o cuidar ese día?"></textarea></div>
+            <section class="day-project-tasks" id="day-project-tasks"></section>
+            <div class="planner-card">
+              <div class="planner-header">
+                <div>
+                  <p class="eyebrow">PLAN CON INTENCIÓN</p>
+                  <h2>Planeemos este día</h2>
+                  <p>
+                    Guarda el plan en una fecha para volver a él cuando lo
+                    necesites.
+                  </p>
+                  <span class="local-save-label"
+                    >Guardado en este navegador por ahora</span
+                  >
+                </div>
+                <div class="planner-date-controls">
+                  <label class="plan-owner-control" hidden
+                    >Planeación de<select
+                      id="planner-owner"
+                      aria-label="Persona responsable del plan"
+                    ></select></label
+                  ><button
+                    class="date-step"
+                    id="previous-day"
+                    aria-label="Día anterior"
+                  >
+                    ←</button
+                  ><input
+                    id="planner-date"
+                    type="date"
+                    aria-label="Fecha del plan"
+                  /><button
+                    class="date-step"
+                    id="next-day"
+                    aria-label="Día siguiente"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+              <div class="priorities-block">
+                <div class="planner-section-title">
+                  <span class="planner-icon priority-icon">✦</span>
+                  <div>
+                    <h3>Mis tres prioridades</h3>
+                    <p>Al final del día puedes marcar cuáles se cumplieron.</p>
+                  </div>
+                </div>
+                <div class="priority-inputs" id="priority-inputs"></div>
+              </div>
+              <div class="planner-section task-section">
+                <div class="planner-section-title">
+                  <span class="planner-icon task-icon">✓</span>
+                  <div>
+                    <h3>Pendientes de esta fecha</h3>
+                    <p>
+                      Lo que agregues aparecerá en el calendario y en la
+                      revisión semanal.
+                    </p>
+                  </div>
+                </div>
+                <form class="planner-add-row" id="task-form">
+                  <input
+                    id="task-title"
+                    type="text"
+                    placeholder="¿Qué necesitas hacer ese día?"
+                    maxlength="100"
+                    aria-label="Nuevo pendiente para esta fecha"
+                  /><button type="submit" aria-label="Agregar pendiente">
+                    ＋
+                  </button>
+                </form>
+                <div class="planner-items" id="task-list"></div>
+              </div>
+              <div class="plan-note-row">
+                <label for="plan-note"
+                  >Nota o intención del día <span>opcional</span></label
+                ><textarea
+                  id="plan-note"
+                  rows="2"
+                  placeholder="¿Qué quiero recordar o cuidar ese día?"
+                ></textarea>
+              </div>
+            </div>
+            <div class="day-layout">
+              <div class="day-main">
+                <div class="day-card">
+                  <div class="day-card-header">
+                    <div>
+                      <p class="eyebrow">CUIDARME Y CONECTAR</p>
+                      <h2 id="habit-owner-heading">No negociables de Paula</h2>
+                    </div>
+                    <span class="heart-mark">♡</span>
+                  </div>
+                  <div class="habit-list" id="habit-list"></div>
+                  <form id="habit-form" class="habit-form">
+                    <input
+                      id="habit-title"
+                      maxlength="90"
+                      placeholder="Agregar un no negociable"
+                      aria-label="Nuevo no negociable"
+                      required
+                    /><input
+                      id="habit-detail"
+                      maxlength="120"
+                      placeholder="Detalle (opcional)"
+                      aria-label="Detalle del no negociable"
+                    /><label class="habit-owner-field"
+                      >Para quién<select
+                        id="habit-owner"
+                        aria-label="Integrante del hogar para este no negociable"
+                      ></select></label
+                    ><button class="button button-light" type="submit">
+                      Agregar ＋
+                    </button>
+                  </form>
+                  <div class="gentle-reminder">
+                    <span>☼</span>
+                    <p>
+                      Si el día cambia de planes, puedes retomarlo en otro
+                      momento. Un día movido no borra tu avance.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="day-layout"><div class="day-main"><div class="day-card"><div class="day-card-header"><div><p class="eyebrow">CUIDARME Y CONECTAR</p><h2 id="habit-owner-heading">No negociables de Paula</h2></div><span class="heart-mark">♡</span></div><div class="habit-list" id="habit-list"></div><form id="habit-form" class="habit-form"><input id="habit-title" maxlength="90" placeholder="Agregar un no negociable" aria-label="Nuevo no negociable" required><input id="habit-detail" maxlength="120" placeholder="Detalle (opcional)" aria-label="Detalle del no negociable"><label class="habit-owner-field">Para quién<select id="habit-owner" aria-label="Integrante del hogar para este no negociable"></select></label><button class="button button-light" type="submit">Agregar ＋</button></form><div class="gentle-reminder"><span>☼</span><p>Si el día cambia de planes, puedes retomarlo en otro momento. Un día movido no borra tu avance.</p></div></div></div></div>
+          <div class="day-panel" id="day-panel-calendar">
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <div>
+                  <p class="eyebrow" id="calendar-person-label">
+                    Calendario personal
+                  </p>
+                  <h2 id="calendar-month-label"></h2>
+                </div>
+                <div class="calendar-controls">
+                  <button
+                    class="date-step"
+                    id="previous-month"
+                    aria-label="Mes anterior"
+                  >
+                    ←</button
+                  ><button
+                    class="date-step"
+                    id="next-month"
+                    aria-label="Mes siguiente"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span
+                ><span>Vie</span><span>Sáb</span><span>Dom</span>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <p class="calendar-hint">
+                Selecciona un día para abrir el plan de la persona elegida. Los
+                puntos indican que guardaste prioridades, pendientes o una nota.
+              </p>
+            </div>
+            <div class="calendar-upcoming">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">PRÓXIMAS TAREAS</p>
+                  <h2>Pendientes por fecha</h2>
+                </div>
+              </div>
+              <div id="upcoming-list" class="upcoming-list"></div>
+            </div>
           </div>
-          <div class="day-panel" id="day-panel-calendar"><div class="calendar-card"><div class="calendar-header"><div><p class="eyebrow" id="calendar-person-label">Calendario personal</p><h2 id="calendar-month-label"></h2></div><div class="calendar-controls"><button class="date-step" id="previous-month" aria-label="Mes anterior">←</button><button class="date-step" id="next-month" aria-label="Mes siguiente">→</button></div></div><div class="calendar-weekdays"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div class="calendar-grid" id="calendar-grid"></div><p class="calendar-hint">Selecciona un día para abrir el plan de la persona elegida. Los puntos indican que guardaste prioridades, pendientes o una nota.</p></div><div class="calendar-upcoming"><div class="section-heading"><div><p class="eyebrow">PRÓXIMAS TAREAS</p><h2>Pendientes por fecha</h2></div></div><div id="upcoming-list" class="upcoming-list"></div></div></div>
-          <div class="day-panel" id="day-panel-review"><div class="review-card"><div class="calendar-header"><div><p class="eyebrow">CIERRE CON AMOR Y CLARIDAD</p><h2>Revisión semanal</h2><p id="review-range"></p></div><div class="calendar-controls"><button class="date-step" id="previous-week" aria-label="Semana anterior">←</button><button class="date-step" id="next-week" aria-label="Semana siguiente">→</button></div></div><div class="review-summary" id="review-summary"></div><div class="review-days" id="review-days"></div><div class="review-reflection"><label for="review-note">¿Qué quiero reconocer, aprender o ajustar?</label><textarea id="review-note" rows="3" placeholder="Una semana a la vez…"></textarea></div></div></div>
+          <div class="day-panel" id="day-panel-review">
+            <div class="review-card">
+              <div class="calendar-header">
+                <div>
+                  <p class="eyebrow">CIERRE CON AMOR Y CLARIDAD</p>
+                  <h2>Revisión semanal</h2>
+                  <p id="review-range"></p>
+                </div>
+                <div class="calendar-controls">
+                  <button
+                    class="date-step"
+                    id="previous-week"
+                    aria-label="Semana anterior"
+                  >
+                    ←</button
+                  ><button
+                    class="date-step"
+                    id="next-week"
+                    aria-label="Semana siguiente"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+              <div class="review-summary" id="review-summary"></div>
+              <div class="review-days" id="review-days"></div>
+              <div class="review-reflection">
+                <label for="review-note"
+                  >¿Qué quiero reconocer, aprender o ajustar?</label
+                ><textarea
+                  id="review-note"
+                  rows="3"
+                  placeholder="Una semana a la vez…"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <details class="household-card household-details">
+            <summary><span><p class="eyebrow">NUESTRO EQUIPO</p><strong>Personas del hogar</strong></span><span class="summary-hint">Gestionar</span></summary>
+            <div class="household-card-heading">
+              <div>
+                <p class="eyebrow">NUESTRO EQUIPO</p>
+                <h2>Hogar Mora Ospina</h2>
+                <p>Asigna planes, tareas y hábitos a quien los lleva.</p>
+              </div>
+              <span class="household-mark">⌂</span>
+            </div>
+            <div id="household-members" class="household-members"></div>
+            <form id="member-form" class="member-form">
+              <input
+                id="member-name"
+                maxlength="40"
+                placeholder="Nombre de quien se suma al hogar"
+                aria-label="Nombre de nuevo miembro"
+                required
+              /><button class="button button-light" type="submit">
+                Agregar persona ＋
+              </button>
+            </form>
+          </details>
         </section>
 
         <section class="view" id="view-bitacora">
-          <div class="page-intro"><p class="eyebrow">IDEAS, REUNIONES Y MOMENTOS</p><h1>Bitácora familiar</h1><p class="subheading">Un lugar sencillo para descargar la mente y guardar acuerdos.</p></div>
-          <div class="journal-layout"><form id="journal-form" class="journal-editor"><label for="journal-title">Título <span>opcional</span></label><input id="journal-title" type="text" placeholder="Una idea, una reunión, algo que agradezco…" maxlength="90" /><label for="journal-body">Tu nota</label><textarea id="journal-body" rows="8" placeholder="Escribe sin tener que ordenarlo todo…"></textarea><div class="editor-footer"><span>Solo necesitas empezar por una frase.</span><button class="button button-dark" type="submit">Guardar nota <span>↗</span></button></div></form><div class="journal-entries-wrap"><div class="section-heading"><div><p class="eyebrow">TUS NOTAS</p><h2>Lo que queremos recordar</h2></div></div><div id="journal-entries" class="journal-entries"></div></div></div>
+          <div class="page-intro">
+            <p class="eyebrow">IDEAS, REUNIONES Y MOMENTOS</p>
+            <h1>Bitácora familiar</h1>
+            <p class="subheading">
+              Un lugar sencillo para descargar la mente y guardar acuerdos.
+            </p>
+          </div>
+          <div class="journal-layout">
+            <form id="journal-form" class="journal-editor">
+              <label for="journal-title">Título <span>opcional</span></label
+              ><input
+                id="journal-title"
+                type="text"
+                placeholder="Una idea, una reunión, algo que agradezco…"
+                maxlength="90"
+              /><label for="journal-body">Tu nota</label
+              ><textarea
+                id="journal-body"
+                rows="8"
+                placeholder="Escribe sin tener que ordenarlo todo…"
+              ></textarea>
+              <div class="editor-footer">
+                <span>Solo necesitas empezar por una frase.</span
+                ><button class="button button-dark" type="submit">
+                  Guardar nota <span>↗</span>
+                </button>
+              </div>
+            </form>
+            <div class="journal-entries-wrap">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">TUS NOTAS</p>
+                  <h2>Lo que queremos recordar</h2>
+                </div>
+              </div>
+              <div id="journal-entries" class="journal-entries"></div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
+    <dialog id="project-sheet" class="sheet" aria-labelledby="project-sheet-title">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <header class="sheet-head"><div><p class="eyebrow">NUEVA INICIATIVA</p><h2 id="project-sheet-title">Nuevo proyecto</h2></div><button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button></header>
+      <form id="project-create-form" class="project-create-form sheet-form">
+                <label
+                  >Nombre del proyecto<input
+                    id="new-project-title"
+                    maxlength="100"
+                    placeholder="Ej. Lanzamiento de nueva tienda"
+                    required /></label
+                ><label
+                  >Descripción<textarea
+                    id="new-project-description"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="¿Qué queremos lograr con este proyecto?"
+                    required
+                  ></textarea></label
+                ><label
+                  >Responsable<select
+                    id="new-project-owner"
+                    aria-label="Responsable del nuevo proyecto"
+                  ></select></label
+                ><button class="button button-dark" type="submit">
+                  Crear proyecto ＋
+                </button>
+              </form>
+    </dialog>
+    <dialog id="task-sheet" class="sheet" aria-labelledby="task-sheet-title">
+      <form id="project-task-form" class="sheet-form">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <header class="sheet-head">
+          <div><p class="eyebrow" id="task-sheet-project"></p><h2 id="task-sheet-title">Nueva tarea</h2></div>
+          <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button>
+        </header>
+        <div class="sheet-body">
+          <input id="project-task-title" class="field-big" placeholder="¿Qué hay que hacer?" maxlength="120" aria-label="Nombre de la tarea" autocomplete="off" required />
+          <fieldset class="field">
+            <legend>¿Quién la lleva?</legend>
+            <div class="choice-chips" id="task-owner-choices"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>¿Cuándo?</legend>
+            <div class="segmented">
+              <label><input type="radio" name="task-when" value="none" checked /><span>Sin fecha</span></label>
+              <label><input type="radio" name="task-when" value="date" /><span>◷ Fecha límite</span></label>
+              <label><input type="radio" name="task-when" value="repeat" /><span>↻ Se repite</span></label>
+            </div>
+            <div class="when-panel" data-when="date" hidden>
+              <div class="quick-dates">
+                <button type="button" data-quick-date="0">Hoy</button>
+                <button type="button" data-quick-date="1">Mañana</button>
+                <button type="button" data-quick-date="7">En una semana</button>
+              </div>
+              <label class="field-inline">Fecha límite<input type="date" id="task-due-date" /></label>
+            </div>
+            <div class="when-panel" data-when="repeat" hidden>
+              <div class="choice-chips">
+                <label class="choice"><input type="radio" name="task-repeat" value="daily" /><span>Todos los días</span></label>
+                <label class="choice"><input type="radio" name="task-repeat" value="weekly" checked /><span>Cada semana</span></label>
+                <label class="choice"><input type="radio" name="task-repeat" value="monthly" /><span>Cada mes</span></label>
+              </div>
+              <label class="field-inline">Hasta <small>(opcional)</small><input type="date" id="task-repeat-until" /></label>
+              <p class="field-hint">Cada periodo la marcas como hecha y vuelve a quedar pendiente sola.</p>
+            </div>
+          </fieldset>
+          <fieldset class="field" id="task-status-field" hidden>
+            <legend>Estado</legend>
+            <div class="choice-chips" id="task-status-choices"></div>
+          </fieldset>
+          <div class="field">
+            <p class="legend">Pasos</p>
+            <div id="task-sheet-subtasks" class="sheet-subtasks"></div>
+            <div class="subtask-add">
+              <input id="task-subtask-input" placeholder="Agregar un paso" maxlength="120" aria-label="Nuevo paso" autocomplete="off" />
+              <button type="button" id="task-subtask-add" aria-label="Agregar paso">＋</button>
+            </div>
+          </div>
+        </div>
+        <footer class="sheet-foot">
+          <button type="button" class="button button-danger-text" id="task-delete" hidden>Eliminar</button>
+          <span class="sheet-foot-spacer"></span>
+          <button type="button" class="button button-light" data-close-sheet>Cancelar</button>
+          <button type="submit" class="button button-dark" id="task-save">Agregar tarea</button>
+        </footer>
+      </form>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261216-v3"></script>
-    <script type="module" src="firebase-sync.js?v=20261216-v3"></script>
+    <script src="app.js?v=20261217-r1"></script>
+    <script type="module" src="firebase-sync.js?v=20261217-r1"></script>
   </body>
 </html>
