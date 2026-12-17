@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
     <title>Hogar Mora Ospina</title>
-    <link rel="stylesheet" href="styles.css?v=20261216-v3" />
+    <link rel="stylesheet" href="styles.css?v=20261217-r1" />
   </head>
   <body>
     <div class="app-shell">
@@ -73,6 +73,7 @@
             <span class="quote-sparkle">✧</span>
           </div>
 
+          <section class="home-today" id="home-today"></section>
           <div class="section-heading">
             <div>
               <p class="eyebrow">HOY EN CASA</p>
@@ -183,65 +184,22 @@
             </p>
           </div>
           <div id="project-list-screen" class="project-list-screen">
-            <section class="add-project-card">
-              <div>
-                <p class="eyebrow">NUEVA INICIATIVA</p>
-                <h2>Agregar proyecto</h2>
-              </div>
-              <form id="project-create-form" class="project-create-form">
-                <label
-                  >Nombre del proyecto<input
-                    id="new-project-title"
-                    maxlength="100"
-                    placeholder="Ej. Lanzamiento de nueva tienda"
-                    required /></label
-                ><label
-                  >Descripción<textarea
-                    id="new-project-description"
-                    rows="2"
-                    maxlength="300"
-                    placeholder="¿Qué queremos lograr con este proyecto?"
-                    required
-                  ></textarea></label
-                ><label
-                  >Responsable<select
-                    id="new-project-owner"
-                    aria-label="Responsable del nuevo proyecto"
-                  ></select></label
-                ><button class="button button-dark" type="submit">
-                  Crear proyecto ＋
-                </button>
-              </form>
-            </section>
             <div class="project-toolbar">
               <div class="filter-pills">
-                <button class="filter-pill active" data-filter="todos">
-                  Todos</button
-                ><button class="filter-pill" data-filter="En preparación">
-                  En preparación</button
+                <button class="filter-pill active" data-filter="todos">Todos</button
+                ><button class="filter-pill" data-filter="En preparación">En preparación</button
                 ><button class="filter-pill" data-filter="Activo">Activo</button
-                ><button class="filter-pill" data-filter="Inactivo">
-                  Inactivo
-                </button>
+                ><button class="filter-pill" data-filter="Inactivo">Inactivo</button>
               </div>
-              <span class="small-muted"
-                >Puedes editar los próximos pasos aquí</span
-              >
+              <button class="button button-dark" id="open-project-sheet" type="button">＋ Nuevo proyecto</button>
             </div>
             <div class="projects-list" id="projects-list"></div>
-            <div class="note-card">
-              <span>✦</span>
-              <p>
-                <strong>Una idea para la reunión:</strong> cada frente necesita
-                una persona que lo lidere, un resultado acordado y los recursos
-                para avanzar.
-              </p>
-            </div>
           </div>
           <div id="project-detail-screen" class="project-detail-screen" hidden>
             <button class="back-to-projects" id="back-to-projects">
               ← Todos los proyectos
             </button>
+            <header class="project-detail-head" id="project-detail-head"></header>
             <div class="project-overview" id="project-overview"></div>
             <div
               class="project-detail-tabs"
@@ -260,47 +218,10 @@
               </button>
             </div>
             <div class="project-detail-panel active" id="project-panel-tasks">
-              <div class="detail-panel-heading">
-                <div>
-                  <p class="eyebrow">ACCIONES Y RESPONSABLES</p>
-                  <h3>Tareas del proyecto</h3>
-                  <p class="task-edit-hint">
-                    Crea una tarea y luego elige
-                    <strong>＋ Agregar subtareas</strong> para dividirla en
-                    pasos pequeños. El nombre se guarda al salir del campo. Usa
-                    × para borrar una tarea o subtarea. Marca las tareas
-                    recurrentes para incluirlas en el checklist semanal.
-                  </p>
-                </div>
+              <div class="tasks-toolbar">
+                <div class="task-owner-filter" id="task-owner-filter" aria-label="Filtrar por responsable"></div>
+                <button class="button button-dark new-task-button" id="open-task-sheet" type="button">＋ Nueva tarea</button>
               </div>
-              <form class="project-form task-form" id="project-task-form">
-                <label class="task-date-field"
-                  ><span>Tarea</span
-                  ><input
-                    id="project-task-title"
-                    placeholder="Nueva tarea"
-                    maxlength="120"
-                    aria-label="Nombre de la tarea"
-                    required /></label
-                ><label class="task-date-field"
-                  ><span>Responsable</span
-                  ><select
-                    id="project-task-owner"
-                    aria-label="Responsable"
-                  ></select></label
-                ><label class="task-date-field"
-                  ><span>Estado</span
-                  ><select id="project-task-status" aria-label="Estado">
-                    <option>Por hacer</option>
-                    <option>En curso</option>
-                    <option>Hecha</option>
-                    <option>En espera</option>
-                  </select></label
-                ><button class="button button-dark" type="submit">
-                  Agregar tarea ＋
-                </button>
-              </form>
-              <div id="project-weekly-checklist"></div>
               <div id="project-task-list" class="project-task-list"></div>
             </div>
             <div class="project-detail-panel" id="project-panel-timeline">
@@ -391,28 +312,7 @@
               ><span>hábitos del día</span>
             </div>
           </div>
-          <section class="household-card">
-            <div class="household-card-heading">
-              <div>
-                <p class="eyebrow">NUESTRO EQUIPO</p>
-                <h2>Hogar Mora Ospina</h2>
-                <p>Asigna planes, tareas y hábitos a quien los lleva.</p>
-              </div>
-              <span class="household-mark">⌂</span>
-            </div>
-            <div id="household-members" class="household-members"></div>
-            <form id="member-form" class="member-form">
-              <input
-                id="member-name"
-                maxlength="40"
-                placeholder="Nombre de quien se suma al hogar"
-                aria-label="Nombre de nuevo miembro"
-                required
-              /><button class="button button-light" type="submit">
-                Agregar persona ＋
-              </button>
-            </form>
-          </section>
+          <div class="person-switch" id="person-switch" aria-label="¿De quién es el día?"></div>
           <div
             class="day-tabs"
             role="tablist"
@@ -426,6 +326,7 @@
             </button>
           </div>
           <div class="day-panel active" id="day-panel-plan">
+            <section class="day-project-tasks" id="day-project-tasks"></section>
             <div class="planner-card">
               <div class="planner-header">
                 <div>
@@ -440,7 +341,7 @@
                   >
                 </div>
                 <div class="planner-date-controls">
-                  <label class="plan-owner-control"
+                  <label class="plan-owner-control" hidden
                     >Planeación de<select
                       id="planner-owner"
                       aria-label="Persona responsable del plan"
@@ -633,6 +534,29 @@
               </div>
             </div>
           </div>
+          <details class="household-card household-details">
+            <summary><span><p class="eyebrow">NUESTRO EQUIPO</p><strong>Personas del hogar</strong></span><span class="summary-hint">Gestionar</span></summary>
+            <div class="household-card-heading">
+              <div>
+                <p class="eyebrow">NUESTRO EQUIPO</p>
+                <h2>Hogar Mora Ospina</h2>
+                <p>Asigna planes, tareas y hábitos a quien los lleva.</p>
+              </div>
+              <span class="household-mark">⌂</span>
+            </div>
+            <div id="household-members" class="household-members"></div>
+            <form id="member-form" class="member-form">
+              <input
+                id="member-name"
+                maxlength="40"
+                placeholder="Nombre de quien se suma al hogar"
+                aria-label="Nombre de nuevo miembro"
+                required
+              /><button class="button button-light" type="submit">
+                Agregar persona ＋
+              </button>
+            </form>
+          </details>
         </section>
 
         <section class="view" id="view-bitacora">
@@ -677,8 +601,95 @@
         </section>
       </main>
     </div>
+    <dialog id="project-sheet" class="sheet" aria-labelledby="project-sheet-title">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <header class="sheet-head"><div><p class="eyebrow">NUEVA INICIATIVA</p><h2 id="project-sheet-title">Nuevo proyecto</h2></div><button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button></header>
+      <form id="project-create-form" class="project-create-form sheet-form">
+                <label
+                  >Nombre del proyecto<input
+                    id="new-project-title"
+                    maxlength="100"
+                    placeholder="Ej. Lanzamiento de nueva tienda"
+                    required /></label
+                ><label
+                  >Descripción<textarea
+                    id="new-project-description"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="¿Qué queremos lograr con este proyecto?"
+                    required
+                  ></textarea></label
+                ><label
+                  >Responsable<select
+                    id="new-project-owner"
+                    aria-label="Responsable del nuevo proyecto"
+                  ></select></label
+                ><button class="button button-dark" type="submit">
+                  Crear proyecto ＋
+                </button>
+              </form>
+    </dialog>
+    <dialog id="task-sheet" class="sheet" aria-labelledby="task-sheet-title">
+      <form id="project-task-form" class="sheet-form">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <header class="sheet-head">
+          <div><p class="eyebrow" id="task-sheet-project"></p><h2 id="task-sheet-title">Nueva tarea</h2></div>
+          <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button>
+        </header>
+        <div class="sheet-body">
+          <input id="project-task-title" class="field-big" placeholder="¿Qué hay que hacer?" maxlength="120" aria-label="Nombre de la tarea" autocomplete="off" required />
+          <fieldset class="field">
+            <legend>¿Quién la lleva?</legend>
+            <div class="choice-chips" id="task-owner-choices"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>¿Cuándo?</legend>
+            <div class="segmented">
+              <label><input type="radio" name="task-when" value="none" checked /><span>Sin fecha</span></label>
+              <label><input type="radio" name="task-when" value="date" /><span>◷ Fecha límite</span></label>
+              <label><input type="radio" name="task-when" value="repeat" /><span>↻ Se repite</span></label>
+            </div>
+            <div class="when-panel" data-when="date" hidden>
+              <div class="quick-dates">
+                <button type="button" data-quick-date="0">Hoy</button>
+                <button type="button" data-quick-date="1">Mañana</button>
+                <button type="button" data-quick-date="7">En una semana</button>
+              </div>
+              <label class="field-inline">Fecha límite<input type="date" id="task-due-date" /></label>
+            </div>
+            <div class="when-panel" data-when="repeat" hidden>
+              <div class="choice-chips">
+                <label class="choice"><input type="radio" name="task-repeat" value="daily" /><span>Todos los días</span></label>
+                <label class="choice"><input type="radio" name="task-repeat" value="weekly" checked /><span>Cada semana</span></label>
+                <label class="choice"><input type="radio" name="task-repeat" value="monthly" /><span>Cada mes</span></label>
+              </div>
+              <label class="field-inline">Hasta <small>(opcional)</small><input type="date" id="task-repeat-until" /></label>
+              <p class="field-hint">Cada periodo la marcas como hecha y vuelve a quedar pendiente sola.</p>
+            </div>
+          </fieldset>
+          <fieldset class="field" id="task-status-field" hidden>
+            <legend>Estado</legend>
+            <div class="choice-chips" id="task-status-choices"></div>
+          </fieldset>
+          <div class="field">
+            <p class="legend">Pasos</p>
+            <div id="task-sheet-subtasks" class="sheet-subtasks"></div>
+            <div class="subtask-add">
+              <input id="task-subtask-input" placeholder="Agregar un paso" maxlength="120" aria-label="Nuevo paso" autocomplete="off" />
+              <button type="button" id="task-subtask-add" aria-label="Agregar paso">＋</button>
+            </div>
+          </div>
+        </div>
+        <footer class="sheet-foot">
+          <button type="button" class="button button-danger-text" id="task-delete" hidden>Eliminar</button>
+          <span class="sheet-foot-spacer"></span>
+          <button type="button" class="button button-light" data-close-sheet>Cancelar</button>
+          <button type="submit" class="button button-dark" id="task-save">Agregar tarea</button>
+        </footer>
+      </form>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261216-v3"></script>
-    <script type="module" src="firebase-sync.js?v=20261216-v3"></script>
+    <script src="app.js?v=20261217-r1"></script>
+    <script type="module" src="firebase-sync.js?v=20261217-r1"></script>
   </body>
 </html>
