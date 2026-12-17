@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
     <title>Hogar Mora Ospina</title>
-    <link rel="stylesheet" href="styles.css?v=20261217-r2" />
+    <link rel="stylesheet" href="styles.css?v=20261217-r3" />
   </head>
   <body>
     <div class="app-shell">
@@ -202,7 +202,10 @@
             <div class="project-detail-panel active" id="project-panel-tasks">
               <div class="tasks-toolbar">
                 <div class="task-owner-filter" id="task-owner-filter" aria-label="Filtrar por responsable"></div>
-                <button class="button button-dark new-task-button" id="open-task-sheet" type="button">＋ Nueva tarea</button>
+                <div class="tasks-actions">
+                  <button class="button button-light" id="open-copy-sheet" type="button">⧉ Copiar de otro proyecto</button>
+                  <button class="button button-dark new-task-button" id="open-task-sheet" type="button">＋ Nueva tarea</button>
+                </div>
               </div>
               <div id="project-task-list" class="project-task-list"></div>
             </div>
@@ -670,8 +673,26 @@
         </footer>
       </form>
     </dialog>
+    <dialog id="copy-sheet" class="sheet" aria-labelledby="copy-sheet-title">
+      <form id="copy-form" class="sheet-form">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <header class="sheet-head">
+          <div><p class="eyebrow" id="copy-target-name"></p><h2 id="copy-sheet-title">Copiar tareas de otro proyecto</h2></div>
+          <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button>
+        </header>
+        <div class="sheet-body">
+          <label class="field-inline">Copiar desde<select id="copy-source" class="copy-select"></select></label>
+          <p class="field-hint">Se agregan como tareas nuevas, sin marcar, con las mismas fechas, responsables, repetición y pasos. Las que ya existan con el mismo nombre no se repiten.</p>
+        </div>
+        <footer class="sheet-foot">
+          <span class="sheet-foot-spacer"></span>
+          <button type="button" class="button button-light" data-close-sheet>Cancelar</button>
+          <button type="submit" class="button button-dark">Copiar tareas</button>
+        </footer>
+      </form>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261217-r2"></script>
-    <script type="module" src="firebase-sync.js?v=20261217-r2"></script>
+    <script src="app.js?v=20261217-r3"></script>
+    <script type="module" src="firebase-sync.js?v=20261217-r3"></script>
   </body>
 </html>

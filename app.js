@@ -481,10 +481,71 @@ function movePaulaHabitsToTeam() {
   renderHabits();
   return true;
 }
+// Copia las tareas de un proyecto a otro como tareas nuevas: mismas fechas, responsables, repetición y pasos,
+// pero sin marcar. Las que ya existen con el mismo nombre en el destino no se repiten.
+function normText(value) {
+  return (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase();
+}
+function copyProjectTasks(fromId, toId) {
+  if (!fromId || !toId || fromId === toId) return 0;
+  const details = read(STORAGE.projectDetails, {}),
+    source = (details[fromId]?.tasks || []).filter((task) => task && task.id && task.title);
+  details[toId] ||= { tasks: [], events: [], logs: [] };
+  details[toId].tasks ||= [];
+  const existing = new Set(details[toId].tasks.map((task) => normText(task.title)));
+  let added = 0;
+  for (const task of source) {
+    if (existing.has(normText(task.title))) continue;
+    const copy = {
+      ...task,
+      id: newItemId(),
+      status: "Por hacer",
+      subtasks: (task.subtasks || []).map((step) => ({ ...step, id: newItemId(), done: false })),
+    };
+    delete copy.weeklyChecks;
+    delete copy.repeatChecks;
+    details[toId].tasks.push(copy);
+    existing.add(normText(task.title));
+    added++;
+  }
+  if (added) {
+    write(STORAGE.projectDetails, details);
+    projectDetails = details;
+  }
+  return added;
+}
+// Pedido de Paula (dic 2026): las tareas de Tienda Cosmos también para Tienda Ailee y Tienda Sanavitt. Una sola vez.
+const COSMOS_COPY_KEY = "copia-tareas-cosmos-a-ailee-sanavitt-2026-12";
+let cosmosCopyChecked = false;
+function copyCosmosTasks() {
+  if (cosmosCopyChecked) return true;
+  const status = window.firebaseSync?.status?.();
+  if (!status?.account || !status.serverReady || !status.gotServerSnapshot) return false;
+  const reviews = read(STORAGE.reviews, {});
+  if (reviews[COSMOS_COPY_KEY]) return (cosmosCopyChecked = true);
+  const all = read(STORAGE.projects, []),
+    find = (word) => all.find((project) => normText(project.title).includes(word));
+  const cosmos = find("cosmos"),
+    targets = [find("ailee"), find("sanavitt")];
+  cosmosCopyChecked = true;
+  if (!cosmos || targets.some((target) => !target) || !(read(STORAGE.projectDetails, {})[cosmos.id]?.tasks || []).length) return true;
+  localStorage.setItem(
+    "casa-marcha-respaldo-tareas-2026-12",
+    JSON.stringify({ at: new Date().toISOString(), projectDetails: read(STORAGE.projectDetails, {}) }),
+  );
+  const added = targets.map((target) => copyProjectTasks(cosmos.id, target.id));
+  reviews[COSMOS_COPY_KEY] = new Date().toISOString();
+  write(STORAGE.reviews, reviews);
+  renderTaskViews();
+  if (added.some(Boolean)) showToast("Tareas de Tienda Cosmos copiadas a Ailee y Sanavitt");
+  return true;
+}
 function scheduleHabitMove() {
   if (habitMoveTimer) return;
   habitMoveTimer = setInterval(() => {
-    if (movePaulaHabitsToTeam()) {
+    const habitsDone = movePaulaHabitsToTeam(),
+      cosmosDone = copyCosmosTasks();
+    if (habitsDone && cosmosDone) {
       clearInterval(habitMoveTimer);
       habitMoveTimer = true;
     }
@@ -1360,6 +1421,24 @@ document.querySelector("#task-delete").addEventListener("click", () => {
   showToast("Tarea eliminada");
 });
 document.querySelector("#open-task-sheet").addEventListener("click", () => openTaskSheet(selectedProjectId, null));
+document.querySelector("#open-copy-sheet").addEventListener("click", () => {
+  const options = projects.filter(
+    (project) => project.id !== selectedProjectId && (projectDetails[project.id]?.tasks || []).some((task) => task && task.id),
+  );
+  if (!options.length) return showToast("No hay otros proyectos con tareas para copiar");
+  document.querySelector("#copy-source").innerHTML = options
+    .map((project) => `<option value="${escapeHtml(project.id)}">${escapeHtml(project.title)} · ${(projectDetails[project.id]?.tasks || []).length} tareas</option>`)
+    .join("");
+  document.querySelector("#copy-target-name").textContent = projects.find((project) => project.id === selectedProjectId)?.title || "";
+  openSheet(document.querySelector("#copy-sheet"));
+});
+document.querySelector("#copy-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const added = copyProjectTasks(document.querySelector("#copy-source").value, selectedProjectId);
+  closeSheet(document.querySelector("#copy-sheet"));
+  renderTaskViews();
+  showToast(added ? `${added} tarea${added > 1 ? "s" : ""} copiada${added > 1 ? "s" : ""}` : "Ya estaban todas las tareas");
+});
 
 // ——— Tareas de proyectos en Mi día y en Inicio ———
 function renderDayTasks() {
