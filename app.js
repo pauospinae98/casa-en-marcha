@@ -980,7 +980,7 @@ function taskItemHtml(task, projectId, { showProject = false, withStatus = true 
     );
   if (repeat)
     chips.push(
-      `<span class="chip chip-repeat">↻ ${REPEAT_LABELS[repeat]}${due ? ` · hasta ${escapeHtml(dueLabel(due).toLowerCase())}` : ""}</span>`,
+      `<span class="chip chip-repeat repeat-${repeat}">↻ ${REPEAT_LABELS[repeat]}${due ? ` · hasta ${escapeHtml(dueLabel(due).toLowerCase())}` : ""}</span>`,
     );
   else if (due)
     chips.push(
@@ -1022,8 +1022,9 @@ function renderTaskViews() {
   renderHomeToday();
   renderProjects();
 }
+// Mi día e Inicio solo muestran tareas de proyectos activos.
 function allTasks() {
-  return projects.flatMap((project) =>
+  return projects.filter((project) => normalizeProjectStatus(project.status) === "Activo").flatMap((project) =>
     (projectDetails[project.id]?.tasks || [])
       .filter((task) => task && task.id)
       .map((task) => ({ task, projectId: project.id })),
@@ -1450,8 +1451,21 @@ function renderDayTasks() {
     soon = plannerDate === today
       ? tasksForPerson(plannerPersonId).filter(({ task }) => !taskRepeat(task) && task.status !== "Hecha" && taskDue(task) > today && taskDue(task) <= addDays(today, 7)).length
       : 0,
-    sorted = items.slice().sort((a, b) => Number(taskIsChecked(a.task)) - Number(taskIsChecked(b.task)) || (taskDue(a.task) || "9999").localeCompare(taskDue(b.task) || "9999"));
-  box.innerHTML = `<div class="planner-section-title"><span class="planner-icon project-task-icon">◈</span><div><h3>Tareas de proyectos</h3><p>${items.length ? `${pending ? `${pending} por hacer` : "Todo listo"}${plannerDate === today ? " hoy" : " en esta fecha"}${soon ? ` · ${soon} más en los próximos 7 días` : ""}` : plannerDate === today ? `Nada pendiente para hoy${soon ? ` · ${soon} en los próximos 7 días` : ""}` : "Nada con fecha para este día"}</p></div></div>${sorted.length ? `<div class="task-group-list">${sorted.map(({ task, projectId }) => taskItemHtml(task, projectId, { showProject: true, withStatus: false })).join("")}</div>` : ""}`;
+    sorted = items.slice().sort((a, b) => Number(taskIsChecked(a.task)) - Number(taskIsChecked(b.task)) || (taskDue(a.task) || "9999").localeCompare(taskDue(b.task) || "9999")),
+    sections = [
+      ["once", "Con fecha", ""],
+      ["daily", "Diarias", "↻"],
+      ["weekly", "Semanales", "↻"],
+      ["monthly", "Mensuales", "↻"],
+    ]
+      .map(([kind, label, icon]) => {
+        const list = sorted.filter(({ task }) => (taskRepeat(task) || "once") === kind);
+        if (!list.length) return "";
+        const left = list.filter(({ task }) => !taskIsChecked(task)).length;
+        return `<section class="day-task-section section-${kind}"><h4>${icon ? `<span>${icon}</span>` : ""}${label}<small>${left ? `${left} por hacer` : "listas ✓"}</small></h4><div class="task-group-list">${list.map(({ task, projectId }) => taskItemHtml(task, projectId, { showProject: true, withStatus: false })).join("")}</div></section>`;
+      })
+      .join("");
+  box.innerHTML = `<div class="planner-section-title"><span class="planner-icon project-task-icon">◈</span><div><h3>Tareas de proyectos</h3><p>${items.length ? `${pending ? `${pending} por hacer` : "Todo listo"}${plannerDate === today ? " hoy" : " en esta fecha"}${soon ? ` · ${soon} más en los próximos 7 días` : ""}` : plannerDate === today ? `Nada pendiente para hoy${soon ? ` · ${soon} en los próximos 7 días` : ""}` : "Nada con fecha para este día"} · solo proyectos activos</p></div></div>${sections}`;
 }
 function renderHomeToday() {
   const box = document.querySelector("#home-today");
