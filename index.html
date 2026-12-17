@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5f0" />
     <title>Hogar Mora Ospina</title>
-    <link rel="stylesheet" href="styles.css?v=20261217-r1" />
+    <link rel="stylesheet" href="styles.css?v=20261217-r2" />
   </head>
   <body>
     <div class="app-shell">
@@ -43,7 +43,7 @@
       <main class="main-content">
         <header class="topbar">
           <div class="mobile-brand">
-            <span class="brand-mark">⌂</span><strong>Hogar Mora Ospina</strong>
+            <strong class="mobile-brand-name">Hogar Mora Ospina <span aria-hidden="true">♡</span></strong>
           </div>
           <div class="topbar-spacer"></div>
           <div class="date-chip">
@@ -133,24 +133,6 @@
           </div>
           <div class="project-grid" id="home-projects"></div>
           <div class="bottom-row">
-            <article class="panel next-step-panel">
-              <div class="panel-icon warm">↗</div>
-              <div>
-                <p class="eyebrow">UN BUEN SIGUIENTE PASO</p>
-                <h3>Conversar y repartir la cancha</h3>
-                <p>
-                  Acordar qué resultado lideras, qué accesos necesitas y qué
-                  decisiones puedes tomar.
-                </p>
-              </div>
-              <button
-                class="round-arrow"
-                data-go="proyectos"
-                aria-label="Ir a proyectos"
-              >
-                →
-              </button>
-            </article>
             <article class="panel journal-prompt">
               <div>
                 <p class="eyebrow">IDEAS Y ACUERDOS</p>
@@ -228,15 +210,15 @@
               <div class="detail-panel-heading">
                 <div>
                   <p class="eyebrow">FECHAS IMPORTANTES</p>
-                  <h3>Hitos, reuniones y entregas</h3>
+                  <h3>Objetivos, reuniones y entregas</h3>
                 </div>
               </div>
               <form class="project-form timeline-form" id="project-event-form">
                 <input
                   id="project-event-title"
-                  placeholder="Ej. reunión de revisión"
+                  placeholder="Ej. lanzar la tienda, reunión de revisión…"
                   maxlength="100"
-                  aria-label="Nombre del hito o evento"
+                  aria-label="Nombre del objetivo, reunión o entrega"
                   required
                 /><input
                   id="project-event-date"
@@ -244,7 +226,7 @@
                   aria-label="Fecha del evento"
                   required
                 /><select id="project-event-type" aria-label="Tipo de evento">
-                  <option>Hito</option>
+                  <option value="Objetivo">Objetivo</option>
                   <option>Reunión</option>
                   <option>Entrega</option>
                   <option>Recordatorio</option></select
@@ -689,7 +671,7 @@
       </form>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261217-r1"></script>
-    <script type="module" src="firebase-sync.js?v=20261217-r1"></script>
+    <script src="app.js?v=20261217-r2"></script>
+    <script type="module" src="firebase-sync.js?v=20261217-r2"></script>
   </body>
 </html>
