@@ -4759,3 +4759,18 @@ body.sheet-open { overflow: hidden; }
 .timeline-event .type-reunin { background: #ebeff6; color: #4f6782; }
 .timeline-event .type-entrega { background: #f4e4dc; color: #9a5f44; }
 .timeline-event .type-recordatorio { background: #ece8f2; color: #6f6283; }
+.tasks-actions { display: flex; gap: 8px; flex: none; }
+.copy-select {
+  flex: 1 0 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #e4e0d6;
+  border-radius: 11px;
+  background: #fff;
+  font-size: 15px;
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .tasks-actions { flex-direction: column-reverse; }
+  .tasks-actions .button { justify-content: center; min-height: 44px; }
+}
