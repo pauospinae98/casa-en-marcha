@@ -208,10 +208,6 @@ function migrateLegacyData() {
     brainer: [],
     equipo: [],
   });
-  if (!definitions.paula) {
-    definitions.paula = PAULA_HABITS;
-    changed = true;
-  }
   for (const member of members) definitions[member.id] ||= [];
   const teamHabits = definitions.equipo || [];
   const copyPaulaToTeam = !localStorage.getItem(
@@ -416,6 +412,84 @@ function ownerOptions(selected = "Paula", allowUndefined = true) {
     )
     .join("");
 }
+// Equipo primero en selectores y resúmenes (solo cambia el orden en pantalla, no los datos).
+function orderedMembers() {
+  return [
+    ...householdMembers.filter((member) => member.kind === "team"),
+    ...householdMembers.filter((member) => member.kind !== "team"),
+  ];
+}
+// Pedido de Paula (dic 2026): todos los no negociables que estaban en Paula son del Equipo.
+// Se hace una sola vez para el hogar (la marca queda sincronizada en las revisiones), solo con los datos
+// de la nube ya cargados, guardando antes una copia en este navegador. Las casillas marcadas de Paula se
+// conservan y se copian al Equipo; los registros quitados quedan en Firestore marcados como eliminados.
+const HABIT_MOVE_KEY = "migracion-no-negociables-paula-a-equipo-2026-12";
+let habitMoveTimer = null;
+function movePaulaHabitsToTeam() {
+  const status = window.firebaseSync?.status?.();
+  if (!status?.account || !status.serverReady || !status.gotServerSnapshot) return false;
+  const reviews = read(STORAGE.reviews, {});
+  if (reviews[HABIT_MOVE_KEY]) return true;
+  const definitions = read(STORAGE.habitDefinitions, {}),
+    checks = read(STORAGE.habits, {}),
+    paulaHabits = definitions.paula || [];
+  localStorage.setItem(
+    "casa-marcha-respaldo-no-negociables-2026-12",
+    JSON.stringify({ at: new Date().toISOString(), habitDefinitions: definitions, habits: checks }),
+  );
+  if (paulaHabits.length) {
+    const norm = (value) => (value || "").trim().toLocaleLowerCase();
+    const team = definitions.equipo || [],
+      moved = {};
+    for (const habit of paulaHabits) {
+      const same = team.find(
+        (item) =>
+          item.id === habit.id ||
+          (norm(item.title) === norm(habit.title) && norm(item.detail) === norm(habit.detail)),
+      );
+      if (same) moved[habit.id] = same.id;
+      else {
+        const copy = { ...habit };
+        if (team.some((item) => item.id === copy.id)) copy.id = newItemId();
+        team.push(copy);
+        moved[habit.id] = copy.id;
+      }
+    }
+    definitions.equipo = team;
+    definitions.paula = [];
+    let checksChanged = false;
+    for (const people of Object.values(checks)) {
+      if (!people?.paula) continue;
+      for (const [id, value] of Object.entries(people.paula)) {
+        const target = moved[id];
+        if (!target || value !== true) continue;
+        people.equipo ||= {};
+        if (people.equipo[target] !== true) {
+          people.equipo[target] = true;
+          checksChanged = true;
+        }
+      }
+    }
+    write(STORAGE.habitDefinitions, definitions);
+    if (checksChanged) write(STORAGE.habits, checks);
+    habitDefinitions = definitions;
+    for (const member of householdMembers) habitDefinitions[member.id] ||= [];
+  }
+  reviews[HABIT_MOVE_KEY] = new Date().toISOString();
+  write(STORAGE.reviews, reviews);
+  renderHousehold();
+  renderHabits();
+  return true;
+}
+function scheduleHabitMove() {
+  if (habitMoveTimer) return;
+  habitMoveTimer = setInterval(() => {
+    if (movePaulaHabitsToTeam()) {
+      clearInterval(habitMoveTimer);
+      habitMoveTimer = true;
+    }
+  }, 3000);
+}
 function renderHousehold() {
   document.querySelector("#household-members").innerHTML = householdMembers
     .map(
@@ -438,7 +512,7 @@ function renderHousehold() {
       renderProjectDetail();
     }),
   );
-  const memberOptions = householdMembers
+  const memberOptions = orderedMembers()
     .map(
       (member) =>
         `<option value="${member.id}" ${member.id === plannerPersonId ? "selected" : ""}>${escapeHtml(member.name)}</option>`,
@@ -448,7 +522,7 @@ function renderHousehold() {
   if (select) select.innerHTML = memberOptions;
   const personSwitch = document.querySelector("#person-switch");
   if (personSwitch)
-    personSwitch.innerHTML = householdMembers
+    personSwitch.innerHTML = orderedMembers()
       .map(
         (member) =>
           `<button type="button" class="person-chip ${member.id === plannerPersonId ? "active" : ""}" data-switch-person="${escapeHtml(member.id)}" aria-pressed="${member.id === plannerPersonId}"><span class="mini-avatar ${avatarTone(member.name)}">${escapeHtml(member.name.slice(0, 1).toUpperCase())}</span>${escapeHtml(member.name)}</button>`,
@@ -457,7 +531,7 @@ function renderHousehold() {
   const habitOwner = document.querySelector("#habit-owner");
   if (habitOwner) habitOwner.innerHTML = memberOptions;
   const today = localDateKey();
-  document.querySelector("#habit-summary").innerHTML = householdMembers
+  document.querySelector("#habit-summary").innerHTML = orderedMembers()
     .map((member) => {
       const list = habitList(member.id),
         done = list.filter(
@@ -1620,7 +1694,7 @@ function renderWeeklyReview() {
     return {
       date,
       key,
-      people: householdMembers.map((member) => {
+      people: orderedMembers().map((member) => {
         const plan = normalizePlan(plans[planKey(key, member.id)] || {}),
           dayHabits = habits[key]?.[member.id] || {},
           list = habitList(member.id),
@@ -1630,8 +1704,8 @@ function renderWeeklyReview() {
       }),
     };
   });
-  document.querySelector("#review-summary").innerHTML = householdMembers
-    .filter((member) => member.kind !== "team")
+  document.querySelector("#review-summary").innerHTML = orderedMembers()
+    .filter((member) => member.kind !== "team" || habitList(member.id).length)
     .map((member) => {
       const list = habitList(member.id),
         done = days.reduce(
@@ -1847,6 +1921,7 @@ renderWeeklyReview();
 renderNotes();
 renderDayTasks();
 renderHomeToday();
+scheduleHabitMove();
 history.replaceState(
   { hash: location.hash || "#inicio" },
   "",
