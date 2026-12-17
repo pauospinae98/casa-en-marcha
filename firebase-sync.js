@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
 import { getFirestore, doc, collection, query, where, onSnapshot, getDoc, setDoc, updateDoc, runTransaction, writeBatch, serverTimestamp, deleteField } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
-import { STORAGE_FIELDS, FIELD_KEYS, flattenField, diffField, resolveOp, materialize, same, clone } from './sync-core.js?v=20261216-v2';
+import { STORAGE_FIELDS, FIELD_KEYS, flattenField, diffField, resolveOp, materialize, same, clone } from './sync-core.js?v=20261216-v3';
 
 // Sincronización compartida v2: un documento de Firestore por registro, cola persistente de cambios,
 // conflictos guardados para revisión y migración segura desde el documento único anterior (state/main).
@@ -297,13 +297,17 @@ function disconnect() {
 function ensurePanel() {
   let panel = document.querySelector('#sync-panel');
   if (panel) return panel;
+  // Barra compacta en la parte superior: cuenta, estado y sesión. No tapa el menú inferior del celular.
   panel = document.createElement('div');
   panel.id = 'sync-panel';
-  panel.className = 'sync-panel';
-  panel.innerHTML = '<div class="sync-panel-row"><span class="sync-panel-dot"></span><div class="sync-panel-copy"><strong id="sync-panel-title"></strong><small id="sync-panel-detail"></small></div></div><p id="sync-panel-error" class="sync-panel-error" hidden></p><div class="sync-panel-actions"><button type="button" id="sync-panel-auth"></button><button type="button" id="sync-panel-conflicts" hidden></button><button type="button" id="sync-panel-export">Exportar copia local</button></div>';
-  document.body.appendChild(panel);
+  panel.className = 'sync-bar';
+  panel.innerHTML = '<span class="sync-bar-dot" aria-hidden="true"></span><span class="sync-bar-copy"><strong id="sync-panel-title"></strong><small id="sync-panel-detail"></small></span><button type="button" id="sync-panel-conflicts" hidden></button><button type="button" id="sync-panel-auth"></button>';
+  const topbar = document.querySelector('.topbar');
+  if (topbar) topbar.appendChild(panel); else document.body.prepend(panel);
+  const errorBox = document.createElement('p');
+  errorBox.id = 'sync-panel-error'; errorBox.className = 'sync-bar-error'; errorBox.hidden = true; errorBox.setAttribute('role', 'alert');
+  if (topbar) topbar.insertAdjacentElement('afterend', errorBox); else panel.after(errorBox);
   panel.querySelector('#sync-panel-auth').addEventListener('click', () => window.firebaseSync.toggle());
-  panel.querySelector('#sync-panel-export').addEventListener('click', exportLocal);
   panel.querySelector('#sync-panel-conflicts').addEventListener('click', openConflicts);
   return panel;
 }
@@ -322,17 +326,24 @@ function render(phase) {
   const panel = ensurePanel();
   panel.dataset.mode = mode;
   panel.querySelector('#sync-panel-title').textContent = title;
-  panel.querySelector('#sync-panel-detail').textContent = detail;
-  const errorBox = panel.querySelector('#sync-panel-error');
+  panel.querySelector('#sync-panel-detail').textContent = shortDetail(mode, pending);
+  panel.title = `${title} · ${detail}`;
+  const errorBox = document.querySelector('#sync-panel-error');
   errorBox.hidden = !status.error; errorBox.textContent = status.error;
-  panel.querySelector('#sync-panel-auth').textContent = user ? 'Cerrar sesión' : 'Iniciar sesión con Google';
+  panel.querySelector('#sync-panel-auth').textContent = user ? 'Cerrar sesión' : 'Iniciar sesión';
   const conflictButton = panel.querySelector('#sync-panel-conflicts');
-  conflictButton.hidden = !conflicts.length; conflictButton.textContent = `Revisar ${conflicts.length} conflicto(s)`;
+  conflictButton.hidden = !conflicts.length; conflictButton.textContent = `${conflicts.length} conflicto(s)`;
   const button = document.querySelector('#sync-button'), label = document.querySelector('#sync-button-label');
   if (button && label) { label.textContent = user ? `${detail.split(' · ')[0]} · ${user.email}` : 'Activar sincronización'; button.classList.toggle('connected', mode === 'ok'); button.classList.toggle('error', mode === 'error'); }
   document.querySelectorAll('.local-save-label').forEach(element => { element.textContent = user ? detail : (pending ? 'Guardado en este navegador; falta sincronizar' : 'Guardado en este navegador por ahora'); });
 }
 
+function shortDetail(mode, pending) {
+  if (!user) return pending ? `${pending} sin subir` : 'Sin sincronizar';
+  if (mode === 'error') return pending ? `Error · ${pending} pendiente(s)` : 'Error';
+  if (mode === 'busy') return status.phase === 'migrating' || status.phase === 'backup' ? 'Preparando…' : !gotServerSnapshot ? 'Cargando…' : `Guardando ${pending}…`;
+  return deliveryPending ? 'Sincronizado · cambios en espera' : 'Sincronizado';
+}
 function exportLocal() {
   const dump = {};
   for (let index = 0; index < localStorage.length; index += 1) { const key = localStorage.key(index); if (key.startsWith('casa-marcha')) dump[key] = localStorage.getItem(key); }
