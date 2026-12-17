@@ -1014,33 +1014,37 @@ function renderProjectDetail() {
     showDoneTasks = event.target.open;
     event.target.querySelector(".summary-hint").textContent = showDoneTasks ? "Ocultar" : "Mostrar";
   });
-  // Cronograma: hitos y tareas con fecha
-  const schedule = [
-    ...events.map((item) => ({ ...item, scheduleKind: "event" })),
+  // Cronograma: objetivos, reuniones, entregas y todas las tareas del proyecto, por fecha
+  const eventTypeLabel = (type) => (type === "Hito" ? "Objetivo" : type || "Objetivo");
+  const eventHtml = (item) =>
+    `<article class="timeline-event ${item.date < today ? "is-past" : ""}"><span class="event-type type-${escapeHtml(eventTypeLabel(item.type)).toLowerCase().replace(/[^a-z]/g, "")}">${escapeHtml(eventTypeLabel(item.type))}</span><div><strong>${escapeHtml(item.title)}</strong>${item.description || item.owner ? `<p>${item.description ? `${escapeHtml(item.description)}${item.owner ? " · " : ""}` : ""}${item.owner ? escapeHtml(item.owner) : ""}</p>` : ""}</div><button class="item-delete" data-delete-project-event="${item.id}" aria-label="Eliminar">×</button></article>`;
+  const taskRow = (task) => taskItemHtml(task, project.id, { withStatus: false });
+  const dated = [
+    ...events.filter((item) => item.date).map((item) => ({ date: item.date, html: eventHtml(item), kind: 0 })),
     ...tasks
-      .filter((item) => !taskRepeat(item))
-      .map((item) => ({
-        ...item,
-        date: taskDue(item) || item.startDate || "",
-        type: `Tarea · ${item.status}`,
-        description: "",
-        subtasks: item.subtasks || [],
-        scheduleKind: "task",
-      })),
-  ].sort((a, b) => {
-    if (!a.date && !b.date) return 0;
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return a.date.localeCompare(b.date);
-  });
-  document.querySelector("#project-event-list").innerHTML = schedule.length
-    ? schedule
-        .map(
-          (item) =>
-            `<article class="project-calendar-item ${item.scheduleKind === "task" ? "schedule-task" : ""} ${item.date && item.date < today ? "is-past" : ""}"><time>${escapeHtml(item.date ? dueLabel(item.date) : "Sin fecha")}</time><span class="event-type ${item.scheduleKind === "task" ? "task-type" : ""}">${escapeHtml(item.type)}</span><div><strong>${escapeHtml(item.title)}</strong>${item.description || item.owner ? `<p>${item.description ? `${escapeHtml(item.description)}${item.owner ? " · " : ""}` : ""}${item.owner ? `Responsable: ${escapeHtml(item.owner)}` : ""}</p>` : ""}${item.scheduleKind === "task" && item.subtasks?.length ? `<ul class="schedule-subtasks">${item.subtasks.map((step) => `<li class="${step.done ? "is-done" : ""}">${step.done ? "✓" : "○"} ${escapeHtml(step.title)}${step.owner ? ` · ${escapeHtml(step.owner)}` : ""}</li>`).join("")}</ul>` : ""}</div>${item.scheduleKind === "event" ? `<button class="item-delete" data-delete-project-event="${item.id}" aria-label="Eliminar evento">×</button>` : `<button type="button" class="schedule-open" data-open-task="${escapeHtml(item.id)}" data-project="${escapeHtml(project.id)}" aria-label="Abrir tarea">›</button>`}</article>`,
-        )
-        .join("")
-    : '<div class="empty-state">Agrega tareas con fecha o hitos para verlos aquí en orden.</div>';
+      .filter((task) => !taskRepeat(task) && (taskDue(task) || task.startDate))
+      .map((task) => ({ date: taskDue(task) || task.startDate, html: taskRow(task), kind: 1 })),
+  ].sort((a, b) => a.date.localeCompare(b.date) || a.kind - b.kind);
+  const byDate = new Map();
+  for (const item of dated) {
+    if (!byDate.has(item.date)) byDate.set(item.date, []);
+    byDate.get(item.date).push(item.html);
+  }
+  const recurring = tasks.filter((task) => taskRepeat(task)),
+    undated = tasks.filter((task) => !taskRepeat(task) && !taskDue(task) && !task.startDate);
+  let timeline = [...byDate.entries()]
+    .map(
+      ([date, items]) =>
+        `<section class="timeline-day ${date < today ? "is-past" : ""} ${date === today ? "is-today" : ""}"><h4 class="timeline-date"><span class="timeline-dot" aria-hidden="true"></span>${escapeHtml(dueLabel(date))}${!["Hoy", "Mañana", "Ayer"].includes(dueLabel(date)) ? "" : `<small>${escapeHtml(new Intl.DateTimeFormat("es-CO", { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${date}T12:00:00`)))}</small>`}</h4><div class="task-group-list">${items.join("")}</div></section>`,
+    )
+    .join("");
+  if (recurring.length)
+    timeline += `<section class="timeline-day timeline-extra"><h4 class="timeline-date"><span class="timeline-dot" aria-hidden="true">↻</span>Recurrentes</h4><div class="task-group-list">${sortTasks(recurring).map(taskRow).join("")}</div></section>`;
+  if (undated.length)
+    timeline += `<section class="timeline-day timeline-extra"><h4 class="timeline-date"><span class="timeline-dot" aria-hidden="true"></span>Sin fecha</h4><div class="task-group-list">${sortTasks(undated).map(taskRow).join("")}</div></section>`;
+  document.querySelector("#project-event-list").innerHTML =
+    timeline ||
+    '<div class="empty-state">Agrega objetivos, reuniones, entregas o tareas con fecha para verlos aquí en orden.</div>';
   document.querySelector("#project-log-list").innerHTML = logs.length
     ? logs
         .slice()

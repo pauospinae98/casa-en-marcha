@@ -4689,3 +4689,73 @@ body.sheet-open { overflow: hidden; }
   .project-selects { flex-wrap: nowrap; }
   .project-selects .owner-select { min-width: 0; flex: 1; }
 }
+
+/* Ajustes dic 2026 (2): marca en texto, cronograma con tareas */
+.topbar .mobile-brand .mobile-brand-name {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  font: 700 15px Manrope, sans-serif;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.mobile-brand-name span { color: #b88b72; font-size: 15px; }
+.bottom-row { grid-template-columns: 1fr !important; }
+.project-event-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.timeline-day { position: relative; }
+.timeline-date {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 8px 2px;
+  font: 700 14px Manrope, sans-serif;
+  color: #4d4b44;
+}
+.timeline-date small { color: #a19e94; font: 500 12px "DM Sans", sans-serif; }
+.timeline-dot {
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7d8f6c;
+  color: #4f6782;
+  font-size: 12px;
+}
+.timeline-extra .timeline-dot { width: auto; height: auto; background: none; }
+.timeline-extra .timeline-dot:empty { width: 10px; height: 10px; background: #cfcbbf; }
+.timeline-day.is-past .timeline-dot { background: #cfcbbf; }
+.timeline-day.is-today .timeline-date { color: var(--today); }
+.timeline-day.is-today .timeline-dot { background: #d9a441; }
+.timeline-day.is-past .timeline-date { color: #9a978d; }
+.timeline-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border-bottom: 1px solid #f1efe9;
+}
+.timeline-event:last-child { border-bottom: 0; }
+.timeline-event.is-past { opacity: 0.65; }
+.timeline-event > div { flex: 1; min-width: 0; }
+.timeline-event strong { font-size: 15px; font-weight: 600; color: #36352f; }
+.timeline-event p { margin: 3px 0 0; color: #8a877e; font-size: 12px; }
+.timeline-event .event-type {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f4efdc;
+  color: #8a7138;
+}
+.timeline-event .type-reunin { background: #ebeff6; color: #4f6782; }
+.timeline-event .type-entrega { background: #f4e4dc; color: #9a5f44; }
+.timeline-event .type-recordatorio { background: #ece8f2; color: #6f6283; }
